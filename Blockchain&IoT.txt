@@ -1,0 +1,1090 @@
+Blocchain et IoT  
+YEKEITE TIMBA 
+Master1 DS-AD 
+Objectifs Pédagogiques : 
+ Comprendre les limites de sécurité des architectures IoT centralisées. 
+ Maîtriser les mécanismes de la Blockchain (Smart Contracts, Consensus) 
+adaptés à l'IoT. 
+ Concevoir et déployer une architecture décentralisée sécurisée pour un 
+réseau de capteurs. 
+Plan Détaillé des Séances 
+Titre2 : Fondamentaux de la Blockchain 
+Titre1 : État des lieux et vulnérabilités de l'IoT 
+Titre3 : Les mécanismes de consensus adaptés aux ressources contraintes 
+Titre4 : Architectures Hybrides (Cloud, Fog, Edge Computing) 
+Titre5 : Smart Contracts et Automatisation de la Sécurité 
+Titre6 : Gestion de l'Identité (Self-Sovereign Identity - SSI) 
+Titre7 : Intégrité et Confidentialité des Données 
+Titre 9 : Travaux Pratiques (Partie 2) - Déploiement et Test 
+Titre 10 : Éthique, Réglementation et Futur (Web3 & IoT) 
+1 
+Titre1 : État des lieux et vulnérabilités de l'IoT 
+YEKEITE TIMBA 
+Théorie : L'architecture standard IoT (Perception, Réseau, Application). Les 
+vecteurs d'attaque (DDoS via botnets comme Mirai, injection de données, 
+usurpation d'identité). 
+Problématique : Pourquoi le modèle Client-Serveur échoue-t-il face au passage 
+à l'échelle ? 
+L'Internet des Objets (IoT) connaît une adoption massive, transformant santé, 
+industrie et villes intelligentes, mais il reste miné par de graves vulnérabilités 
+de sécurité. Les menaces principales incluent des mots de passe par défaut, des 
+logiciels obsolètes et des interfaces non sécurisées, facilitant le vol de données 
+et les attaques DDoS. Une sécurisation accrue est indispensable. 
+État des lieux de l'IoT  
+ Expansion rapide : Multiplication des objets connectés dans le quotidien 
+(maison intelligente) et le secteur industriel (IIoT). 
+ Technologies : Utilisation de divers protocoles de communication 
+comme le Wi-Fi, Bluetooth, Zigbee et la 5G. 
+ Tendance IA : Intégration croissante de l'IA (Edge AI) pour traiter les 
+données localement et réduire la dépendance au cloud. 
+ Éco-conception : Focus grandissant sur la durabilité et la réparabilité des 
+objets. 
+Principales Vulnérabilités et Risques 
+ Mots de passe faibles/codés en dur : Beaucoup d'appareils utilisent des 
+identifiants par défaut faciles à pirater. 
+ Logiciels obsolètes ou non corrigés : Absence de mises à jour de sécurité 
+(patchs) régulières, laissant des failles ouvertes. 
+ Interfaces d'écosystème non sécurisées : Vulnérabilités dans les 
+applications web, cloud ou mobiles qui contrôlent les objets. 
+ Manque de chiffrement : Données transmises sans protection, 
+permettant l'interception. 
+2 
+YEKEITE TIMBA 
+ Complexité de gestion : Difficulté à gérer la sécurité d'un grand nombre 
+d'appareils hétérogènes. 
+Impact des Menaces 
+ Botnets et attaques DDoS : Utilisation d'appareils IoT pour saturer des 
+serveurs, comme avec le logiciel malveillant Mirai. 
+ Espionnage et vol de données : Compromission de la vie privée 
+(caméras, assistants vocaux). 
+ Risques physiques : Dans l'industrie ou la santé, un piratage peut arrêter 
+la production ou mettre des vies en danger. 
+Pour contrer ces risques, il est essentiel de renforcer les normes de sécurité dès 
+la conception (sécurité par défaut) et de garantir des mises à jour régulières 
+des firmwares. 
+Activité : L'analyse des failles de sécurité IoT (Internet des Objets) entre 2024 
+et 2026 montre une explosion des attaques automatisées, atteignant une 
+moyenne de 820 000 tentatives par jour en 2025. Les failles ne sont plus 
+seulement au niveau de l'appareil, mais atteignent le Cloud et les 
+infrastructures critiques, notamment dans la fabrication, cible #1 depuis quatre 
+ans. 
+Voici une analyse structurée basée sur les tendances récentes (2025-2026). 
+1. Étude de cas type : La montée des Botnets IA et Cloud (2025-2026) 
+Contrairement aux anciennes attaques (ex: Mirai) qui se concentraient sur les 
+mots de passe par défaut, les menaces récentes utilisent des tactiques 
+avancées :  
+ Le Cas "Aisuru" (2025) : Ce botnet a utilisé l'IA pour la reconnaissance 
+automatisée et un "precision flooding" (inondation de précision), 
+adaptant ses schémas DDoS pour esquiver les protections en temps réel. 
+Il a atteint des pics de 29,7 Tbps. 
+ Faille Cloud (Ex: Mars Hydro 2025) : Une mauvaise configuration a 
+exposé 2,7 milliards d'enregistrements d'appareils IoT, prouvant que la 
+sécurité côté Cloud est le maillon faible. 
+3 
+YEKEITE TIMBA 
+ Vulnérabilité de la chaîne d'approvisionnement : Des logiciels 
+malveillants sont parfois installés dès la fabrication, exploitant des 
+composants logiciels tiers non sécurisés. 
+2. Analyse des Vecteurs de Faille Majeurs 
+Les analyses de 2025-2026 identifient les failles les plus courantes : 
+1. Mots de passe faibles/par défaut : Toujours présents (admin/password). 
+2. Dépassement de tampon (Buffer Overflow) (28% des cas) : Permet 
+l'exécution de code à distance. 
+3. Déni de service (DoS) (27% des cas) : Rend l'appareil inutilisable. 
+4. Interfaces d'écosystème non sécurisées : API Cloud ou web vulnérables. 
+5. Absence de chiffrement : Données en transit interceptées. 
+3. Impact et Conséquences 
+ Mouvement latéral : Les attaquants utilisent un appareil IoT mineur (ex: 
+caméra, prise) comme point d'entrée pour infiltrer le réseau d'entreprise 
+et atteindre des données critiques. 
+ Arrêt de la production : Des ransomwares (ex: Qin) bloquent les 
+systèmes OT (Operational Technology) et arrêtent les usines, causant des 
+pertes de production majeures. 
+ DDoS Massifs : Les appareils infectés sont utilisés pour saturer des 
+infrastructures réseaux nationales ou d'entreprises. 
+4. Stratégies de Remédiation et Meilleures Pratiques 
+Face à ces menaces, la sécurité doit adopter une approche multicouche : 
+ Segmentation Réseau : Isoler les appareils IoT sur des VLANs spécifiques 
+pour empêcher la propagation latérale. 
+ Gestion des Identités (Zero Trust) : Vérification continue des accès, 
+même pour les appareils internes, en utilisant des politiques de sécurité 
+Cloud-native. 
+4 
+YEKEITE TIMBA 
+ Gestion des mises à jour : Automatiser les correctifs de firmware (OTA - 
+Over-The-Air) avec des vérifications de certificats sécurisées. 
+ Changement des identifiants par défaut : Obliger la modification des 
+mots de passe lors de la mise en service.  
+Conclusion : La sécurité IoT en 2026 est une course aux armements où l'IA est 
+utilisée des deux côtés. La priorité n'est plus seulement de sécuriser l'objet, 
+mais de surveiller le comportement du réseau et de protéger l'écosystème 
+Cloud auquel il est connecté. 
+5 
+Titre2 : Fondamentaux de la Blockchain 
+YEKEITE TIMBA 
+Théorie : Cryptographie asymétrique, fonctions de hachage, et structures de 
+données (Merkle Trees). 
+Focus : Le concept de registre distribué (DLT) et l'immuabilité des données. 
+La blockchain est une technologie de registre distribué (Distributed Ledger 
+Technology - DLT) qui permet de stocker et de transmettre des informations de 
+manière sécurisée, transparente et décentralisée, sans organe central de 
+contrôle. Elle garantit que les données enregistrées sont immuables 
+(inmodifiables et infalsifiables). 
+1. Le Concept de Registre Distribué (DLT) 
+Une DLT est une base de données décentralisée, partagée et synchronisée 
+entre plusieurs participants (nœuds) d'un réseau informatique. 
+ Fonctionnement : Contrairement à une base de données centralisée 
+(serveur unique), chaque nœud du réseau détient une copie identique 
+du registre. 
+ Validation : Lorsqu'une transaction est effectuée, elle est validée par le 
+réseau via un mécanisme de consensus, supprimant le besoin d'un tiers 
+de confiance (banque, notaire). 
+ Partage : La mise à jour est synchronisée instantanément sur l'ensemble 
+du réseau, assurant une source de vérité unique et partagée. 
+ Blockchain vs DLT : La blockchain est un type spécifique de DLT où les 
+transactions 
+sont 
+chronologiquement. 
+2. L'Immuabilité des Données 
+regroupées 
+en blocs, eux-mêmes liés 
+L'immuabilité signifie qu'une fois qu'une donnée est enregistrée dans une 
+blockchain, elle ne peut plus être modifiée ni supprimée. 
+ Chaînage cryptographique : Chaque bloc contient un résumé 
+cryptographique (hachage ou hash) du bloc précédent. Si un attaquant 
+6 
+YEKEITE TIMBA 
+tente de modifier une donnée dans un bloc passé, le hash de ce bloc 
+change, brisant ainsi la chaîne de correspondance avec le bloc suivant. 
+ Validation par consensus : Pour qu'une falsification soit acceptée, 
+l'attaquant devrait modifier la copie sur plus de 50 % des nœuds 
+simultanément, ce qui est quasi impossible, surtout sur des réseaux 
+publics. 
+ Horodatage : Chaque transaction est horodatée, garantissant un 
+historique traçable et irrévocable. 
+3. Avantages des Fondamentaux 
+ Sécurité maximale : L'absence de point central de défaillance rend le 
+système très résistant aux piratages. 
+ Transparence et confiance : Tous les participants peuvent vérifier 
+l'historique, créant une confiance sans intermédiaire. 
+ Traçabilité : Idéal pour la chaîne d'approvisionnement, le foncier ou les 
+certificats. 
+En résumé, la DLT offre un cadre décentralisé de partage, tandis que la 
+structure en bloc assure l'immuabilité, rendant la blockchain une technologie 
+de confiance numérique par excellence. 
+Activité : Simulation manuelle d'une chaîne de blocs et calcul de hash. 
+La simulation manuelle d'une blockchain permet de comprendre comment les 
+blocs sont reliés entre eux via des empreintes cryptographiques (hash) et 
+comment l'intégrité des données est garantie. Elle repose sur trois piliers : le 
+contenu du bloc, le hash du bloc précédent, et un nombre arbitraire appelé « 
+nonce » pour le minage. 
+1. Structure d'un Bloc (Simulation) 
+Un bloc contient généralement les informations suivantes :  
+ Index : Numéro du bloc (ex: 1, 2, 3). 
+7 
+ Données : Transactions (ex: "Alice paie 10€ à Bob"). 
+YEKEITE TIMBA 
+ Timestamp : Date et heure de création. 
+ Previous Hash : Le hash du bloc précédent (ce qui crée la chaîne). 
+ Nonce : Un nombre entier que l'on fait varier pour modifier le hash final. 
+ Hash : L'empreinte numérique résultant du hachage de tous les éléments 
+ci-dessus. 
+2. Simulation manuelle : Étape par étape 
+Pour cette simulation, nous utiliserons le principe de l'algorithme SHA-256, qui 
+transforme n'importe quelle entrée en une chaîne de 64 caractères 
+hexadécimaux. 
+Étape A : Le bloc Genesis (Premier bloc) 
+Le premier bloc n'a pas de précédent. Son Previous Hash est arbitraire (souvent 
+64 zéros). 
+ Données : 0000...000 + Index 0 + Données Genesis + Nonce 0 
+ Hash calculé : a1b2c3d4... (via un outil SHA-256 en ligne).  
+Étape B : Création du Bloc 1 
+1. Données : On reprend le Hash du bloc Genesis (le Previous Hash), on 
+ajoute le nouvel Index (1), et les nouvelles transactions. 
+2. Calcul : On utilise un générateur SHA-256 en ligne pour calculer le hash 
+de l'ensemble. 
+Étape C : Le Minage (Preuve de travail) 
+Dans la réalité, le hash doit répondre à une contrainte (ex: commencer par 
+quatre zéros). 
+1. Si le hash calculé ne commence pas par « 0000 », on change le Nonce 
+(ex: 0 devient 1, puis 2...) et on recalcule le hash jusqu'à obtenir la 
+combinaison gagnante. 
+3. Exemple concret de calcul (Simulation) 
+8 
+Imaginons 
+le 
+contenu 
+suivant 
+pour 
+un 
+YEKEITE TIMBA 
+: 
+{"index": 1, "data": "Alice-5-Bob", "previous_hash": "0000a1b2...", "nonce": 
+3456} 
+bloc 
+1. Allez sur un site comme Empreinte Digitale ou SHA256 Hash. 
+2. Entrez le texte ci-dessus dans la zone de texte. 
+3. Observez 
+le 
+hash 
+: 
+0000f8591309f1ca006b6f277f1ea2c49fc77da5dba92f717916b76775f894
+9df567 (par exemple). 
+4. Si vous changez Alice-5-Bob par Alice-6-Bob (changement minime), le 
+hash complet change du tout au tout (effet avalanche). 
+4. Pourquoi c'est sécurisé ? 
+ Immuabilité : Si un attaquant modifie une transaction dans le bloc 1, le 
+Hash du bloc 1 change. 
+ Rupture de la chaîne : Le bloc 2 contient l'ancien hash du bloc 1. Comme 
+le hash du bloc 1 a changé, le bloc 2 ne correspond plus, et toute la 
+chaîne après ce bloc est invalidée. 
+Pour vérifier la validité de la chaîne, il suffit de recalculer le hash de chaque 
+bloc et de vérifier qu'il correspond au Previous Hash du bloc suivant. 
+9 
+YEKEITE TIMBA 
+Titre3 : Les mécanismes de consensus adaptés aux ressources contraintes 
+Théorie : Comparaison des algorithmes. Pourquoi le Proof of Work (PoW) est 
+inadapté à l'IoT ? 
+Concepts : Proof of Stake (PoS), Delegated PoS, et surtout le Proof of Authority 
+(PoA) et le Directed Acyclic Graph (DAG) (ex: IOTA). 
+Les mécanismes de consensus adaptés aux ressources contraintes sont conçus 
+pour fonctionner dans des environnements où la puissance de calcul, la 
+mémoire, la bande passante ou l'énergie sont limitées (comme l'IoT ou les 
+blockchains légères). Contrairement au Proof-of-Work (PoW) classique, ils 
+privilégient l'efficacité énergétique et la rapidité. 
+Voici les principaux mécanismes adaptés : 
+ Proof of Stake (PoS) (Preuve d'enjeu) : Au lieu de dépenser de l'énergie 
+pour miner, les validateurs sont choisis en fonction de la quantité de 
+jetons qu'ils détiennent et bloquent (staking). Cela consomme beaucoup 
+moins d'énergie. 
+ Delegated Proof of Stake (DPoS) (Preuve d'enjeu déléguée) : Une 
+version plus rapide du PoS où les détenteurs de jetons votent pour élire 
+un petit nombre de délégués chargés de valider les blocs. Cela réduit le 
+nombre de nœuds actifs et optimise la vitesse. 
+ Proof of Authority (PoA) (Preuve d'autorité) : Les validateurs sont des 
+entités pré-approuvées et réputées. C'est un mécanisme très efficace et 
+sécurisé pour les réseaux privés ou de consortium où la confiance est 
+centralisée. 
+ Proof of Elapsed Time (PoET) (Preuve de temps écoulé) : Basé sur une 
+loterie temporelle, ce mécanisme attribue des temps d'attente aléatoires 
+aux nœuds. Le premier à se réveiller valide le bloc, ce qui rend le 
+processus très économe en ressources, souvent utilisé avec des 
+environnements d'exécution sécurisés (TEE) comme Intel SGX. 
+ Pure Proof of Stake (PPoS) d'Algorand : Sélectionne aléatoirement des 
+validateurs parmi tous les utilisateurs, proportionnellement à leur mise, 
+permettant une sécurité élevée sans forte consommation énergétique. 
+10 
+Avantages clés dans des environnements contraints : 
+YEKEITE TIMBA 
+ Faible consommation d'énergie : Idéal pour les appareils sur batterie. 
+ Faible besoin de calcul : Pas besoin de matériel de minage puissant. 
+ Vitesse et scalabilité : Permet une validation plus rapide des 
+transactions. 
+Activité : Étude comparative des performances énergétiques des protocoles. 
+Une étude comparative des performances énergétiques des protocoles, qu'ils 
+soient de communication (IoT), de bâtiment ou de modélisation, vise à mesurer 
+et optimiser la consommation énergétique pour améliorer l'efficacité globale. 
+Ces analyses s'appuient sur des données réelles ou simulées pour établir des 
+références de consommation (kWh/m² ou par unité produite). 
+Voici une synthèse basée sur différents domaines d'application : 
+1. Protocoles de Mesure et Vérification (M&V) 
+Le Protocole International de Mesure et de Vérification de la Performance 
+énergétique (IPMVP) est la méthode de référence pour quantifier les 
+économies d'énergie après des travaux de rénovation. 
+ IPMVP (Options A, B, C, D) : Offre un cadre flexible (mesure sur site, 
+modélisation) pour valider les économies réelles par rapport à une 
+situation de référence. 
+ Approche comparative : Compare la consommation réelle à celle 
+modélisée par simulation thermique dynamique (ex: logiciel COMFIE) 
+pour réduire les incertitudes. 
+2. Protocoles et Solutions Énergétiques (Bâtiment/Industrie) 
+Les études comparent différentes sources d'énergie et systèmes pour le 
+chauffage ou l'eau chaude sanitaire. 
+ Performance des matériaux : Des études thermiques comparent 
+l'intégration de matériaux à changement de phase (MCP) dans le mortier 
+cimentaire pour améliorer l'inertie. 
+11 
+YEKEITE TIMBA 
+ Optimisation des systèmes : Dans l'industrie, le cycle de Hirn avec 
+surchauffe se montre souvent plus performant (ex: à \(15 \text{ MPa}\)) 
+par rapport aux cycles de Rankine classiques. 
+ Efficacité urbaine : L'analyse porte sur le lien entre la compacité du bâti 
+et la densité énergétique pour déterminer les formes urbaines les moins 
+énergivores. 
+3. Méthodologie d'Analyse (Logiciels et Modèles) 
+ Simulation Numérique : Utilisation de modèles numériques (jumeaux 
+numériques) pour prédire le comportement énergétique face à des 
+conditions climatiques extrêmes. 
+ Algorithmes de calcul : Pour les systèmes complexes, des algorithmes 
+comme Levenberg-Marquardt (LM) ou de réinitialisation (RP) sont 
+comparés pour optimiser la minimisation de la fonction objective 
+(consommation). 
+Indicateurs Clés de Performance (IPE) 
+Les études se basent généralement sur les indicateurs suivants : 
+ Consommation énergétique par unité produite (kWh/pièce). 
+ Intensité énergétique (kWh/€ de valeur ajoutée). 
+ Rendement énergétique des équipements (%). 
+ Émissions de gaz à effet de serre (\(\text{kg CO}_2 
+\text{/m}^2/\text{an}\)) 
+12 
+Titre4 : Architectures Hybrides (Cloud, Fog, Edge Computing) 
+YEKEITE TIMBA 
+Théorie : Décentralisation de la sécurité à la périphérie du réseau (Edge). 
+Intégration : Utilisation de la Blockchain comme couche de confiance entre les 
+passerelles (Gateways) et le Cloud. 
+Les architectures hybrides combinent le Cloud, le Fog et l’Edge Computing pour 
+optimiser le traitement des données en rapprochant l'intelligence de la source 
+(capteurs/IoT) tout en utilisant le cloud pour le stockage massif et l'analyse 
+lourde. Cette structure à trois couches réduit la latence (jusqu'à 65%), 
+économise la bande passante et renforce la sécurité. 
+Composants de l'Architecture Hybride : 
+ Edge Layer (Couche périphérique) : Appareils IoT, capteurs, caméras qui 
+génèrent des données et effectuent des traitements immédiats et 
+locaux. 
+ Fog Layer (Couche intermédiaire) : Nœuds intermédiaires (routeurs, 
+passerelles/gateways, serveurs locaux) qui traitent, filtrent et analysent 
+les données reçues de l'edge avant l'envoi vers le cloud. 
+ Cloud Layer (Couche Cloud) : Centres de données distants pour le 
+stockage à long terme, l'analyse approfondie, et le "machine learning". 
+Avantages Clés : 
+ Latence Réduite : Traitement en temps réel des données critiques (ex: 
+véhicules autonomes, santé) au niveau de l'Edge ou du Fog. 
+ Optimisation de la Bande Passante : Seules les données pertinentes sont 
+envoyées au cloud, réduisant la congestion du réseau. 
+ Sécurité et Confidentialité : Le traitement local des données sensibles au 
+niveau du Fog diminue les risques liés au transfert de données. 
+Cas d'Usage : 
+ Villes Intelligentes (Smart Cities) : Gestion en temps réel du trafic et des 
+émissions de \(CO_{2}\). 
+13 
+YEKEITE TIMBA 
+ Industrie 4.0 : Maintenance prédictive et contrôle qualité sur les lignes 
+de production. 
+ Santé (IoMT) : Surveillance de la santé en temps réel (ex: fréquence 
+cardiaque) avec des modèles de ML légers. 
+En résumé, le Fog agit comme un médiateur, prolongeant le Cloud jusqu'à la 
+périphérie du réseau pour un meilleur équilibre entre réactivité locale et 
+capacités globales. 
+Schéma 
+:
+14 
+Titre5 : Smart Contracts et Automatisation de la Sécurité 
+YEKEITE TIMBA 
+Théorie : Introduction à Solidity et aux machines virtuelles (EVM). 
+Les smart contracts (contrats intelligents) sont des programmes informatiques 
+auto-exécutants stockés sur une blockchain, automatisant des transactions 
+sans intermédiaires. Solidity est le langage de programmation principal pour 
+concevoir ces contrats sur Ethereum et les réseaux compatibles EVM. 
+1. Introduction à Solidity 
+Solidity est un langage orienté objet, de haut niveau, à typage statique, 
+influencé par C++, Python et JavaScript. 
+ Structure d'un contrat : Les fichiers se terminent par .sol et incluent une 
+directive pragma pour la version du compilateur. 
+ Composants clés : 
+o State Variables (Variables d'état) : Données stockées de façon 
+permanente sur la blockchain. 
+o Functions (Fonctions) : Logique exécutable (ex: view, pure, public, 
+private). 
+o Events (Événements) : Journaux permettant aux applications 
+front-end de réagir aux changements d'état. 
+ Outils de développement : Remix IDE est recommandé pour débuter, 
+tandis que Hardhat est utilisé pour des tests automatisés (Mocha/Chai).  
+2. La Machine Virtuelle Ethereum (EVM) 
+L'EVM est l'environnement d'exécution isolé pour les smart contracts sur 
+Ethereum. 
+ Fonctionnement : Elle fonctionne de manière décentralisée, où chaque 
+nœud du réseau exécute le même code, assurant la transparence et 
+l'immuabilité. 
+ Isolation (Sandboxing) : Le code EVM n'a pas accès au réseau, au 
+système de fichiers ou à d'autres processus externes. 
+15 
+YEKEITE TIMBA 
+ Gas : Chaque opération sur l'EVM consomme du "gaz" (payé en ETH), 
+limitant les boucles infinies et finançant les ressources de calcul. 
+3. Automatisation de la Sécurité 
+L'immuabilité des contrats rend la sécurité critique : une fois déployé, un 
+contrat ne peut plus être modifié. 
+ Modificateurs (Modifiers) : Utilisés pour créer des contrôles d'accès 
+automatisés, par exemple onlyOwner pour restreindre l'exécution de 
+fonctions sensibles. 
+ Gestion des erreurs : 
+o require() : Valide les conditions d'entrée et les entrées utilisateur. 
+o revert() : Annule les changements d'état si une erreur survient. 
+o assert() : Vérifie des invariants internes qui ne devraient jamais 
+échouer. 
+ Modèles de sécurité : Appliquer le motif "Checks-Effects-Interactions" 
+(vérifier, mettre à jour l'état, puis interagir) pour éviter les attaques de 
+réentrance. 
+ Outils automatisés : Utilisation d'outils d'analyse statique comme Slither 
+et Mythril pour identifier les vulnérabilités avant le déploiement. 
+4. Bonnes Pratiques en 2026 
+ Utiliser les dernières versions : Solidity 0.8.x introduit des vérifications 
+automatiques contre les dépassements d'entiers (overflows). 
+ Audits professionnels : Faire auditer le code par des tiers pour les failles 
+complexes. 
+ Utiliser msg.sender : Préférer msg.sender à tx.origin pour 
+l'authentification afin d'éviter le phishing de contrats 
+Usage IoT : Automatisation des mises à jour (OTA), gestion des accès (IAM) et 
+micro-paiements entre machines. 
+16 
+YEKEITE TIMBA 
+La convergence de l'automatisation des mises à jour (OTA), de la gestion des 
+accès (IAM) et des micro-paiements entre machines (M2M) forme l'épine 
+dorsale de l'Internet des Objets (IoT) industriel et de l'économie des machines 
+en 2026. Cette intégration permet aux appareils de fonctionner de manière 
+autonome, sécurisée et financièrement indépendante. 
+1. Automatisation des Mises à Jour (OTA) 
+Les mises à jour "Over-The-Air" sont cruciales pour la sécurité, la correction de 
+bogues et l'ajout de nouvelles fonctionnalités sans intervention physique, 
+particulièrement pour des flottes d'appareils dispersés. 
+ Sécurisation : Utilisation de la signature cryptographique et du "secure 
+boot" pour garantir l'intégrité du firmware. 
+ Mécanismes de sécurité : Implémentation du rollback automatique pour 
+réinitialiser l'appareil à une version stable en cas d'échec de la mise à 
+jour. 
+ Protocoles : Déploiement via des protocoles robustes comme HTTPS/TLS 
+ou MQTT pour les appareils contraints.] 
+2. Gestion des Accès et Identités (IAM) pour l'IoT 
+En 2026, l'IAM pour machines (aussi appelé Machine Identity Management) 
+s'éloigne des identifiants statiques pour adopter une approche dynamique et 
+décentralisée. 
+ Identité Machine : Chaque objet possède une identité numérique 
+unique, souvent basée sur des certificats cryptographiques (X.509) gérés 
+automatiquement. 
+ Zero Trust : Approche "ne jamais faire confiance, toujours vérifier". La 
+confiance n'est pas acquise par la connexion réseau, mais vérifiée via 
+l'identité. 
+ Automatisation : Rotation automatique des clés et des certificats, et 
+révocation instantanée des appareils compromis. 
+3. Micro-paiements entre Machines (M2M) 
+17 
+YEKEITE TIMBA 
+Les machines deviennent des acteurs économiques, achetant des services 
+(énergie, données) via des technologies blockchain ou des registres distribués 
+(DLT). [1] 
+ Économie des machines : Des solutions comme Moonchain (MXC) 
+utilisent des « Layer 3 » zkEVM pour des transactions sécurisées à faible 
+coût, permettant à un appareil de payer pour sa propre connectivité. 
+ Paiements automatisés : Les appareils utilisent des « portefeuilles 
+numériques » IoT, similaires à Apple Pay, mais gérés par des contrats 
+intelligents (smart contracts). 
+ Cas d'usage : Stations de recharge de véhicules électriques, échange de 
+données, et chaînes d'approvisionnement automatisées. 
+Synthèse des tendances 2026 
+ Convergence : Les plateformes IoT intègrent nativement ces trois piliers 
+pour offrir une gestion de bout en bout. 
+ Sécurité par conception : L'automatisation des mises à jour et la gestion 
+des identités sont conçues dès le départ, et non ajoutées ultérieurement, 
+pour éviter des coûts de remédiation prohibitifs. 
+ Adoption de la 5G : La 5G permet une vitesse et une latence faibles 
+nécessaires aux micro-transactions M2M en temps réel. 
+Défis à relever 
+ Interopérabilité : Fragmentation des standards entre différents 
+fabricants et réseaux. 
+ Complexité et Coûts : Sécuriser des millions de terminaux nécessite une 
+infrastructure sophistiquée. 
+ Fiabilité des mises à jour : Risque de "bricker" (rendre inopérant) des 
+appareils à distance en cas d'échec de mise à jour 
+Activité : Rédaction d'un Smart Contract simple pour l'autorisation d'un 
+capteur. 
+18 
+YEKEITE TIMBA 
+19 
+Voici un exemple de Smart Contract simple en Solidity (langage Ethereum) 
+conçu pour autoriser ou révoquer l'accès d'un capteur (identifié par son 
+adresse blockchain) à un système de données. 
+Smart Contract : SensorAuthorization.sol 
+solidity 
+// SPDX-License-Identifier: MIT 
+pragma solidity ^0.8.0; 
+ 
+contract SensorAuthorization { 
+    // Adresse du propriétaire du contrat (admin) 
+    address public owner; 
+ 
+    // Mapping pour stocker l'état d'autorisation de chaque capteur (adresse -> 
+autorisé?) 
+    mapping(address => bool) public isAuthorized; 
+ 
+    // Événements pour notifier les changements d'état 
+    event Authorized(address indexed sensorAddress); 
+    event Revoked(address indexed sensorAddress); 
+ 
+    // Modificateur pour restreindre l'accès aux fonctions au seul propriétaire 
+    modifier onlyOwner() { 
+        require(msg.sender == owner, "Seul le proprietaire peut faire cela"); 
+        _; 
+    } 
+YEKEITE TIMBA 
+20 
+ 
+    // Constructeur : définit l'initiateur comme propriétaire 
+    constructor() { 
+        owner = msg.sender; 
+    } 
+ 
+    // Fonction pour autoriser un capteur 
+    function authorizeSensor(address _sensor) public onlyOwner { 
+        isAuthorized[_sensor] = true; 
+        emit Authorized(_sensor); 
+    } 
+ 
+    // Fonction pour révoquer l'accès d'un capteur 
+    function revokeSensor(address _sensor) public onlyOwner { 
+        isAuthorized[_sensor] = false; 
+        emit Revoked(_sensor); 
+    } 
+ 
+    // Fonction pour vérifier si un capteur est autorisé (appelable par quiconque) 
+    function checkAuthorization(address _sensor) public view returns (bool) { 
+        return isAuthorized[_sensor]; 
+    } 
+} 
+Fonctionnalités du contrat 
+YEKEITE TIMBA 
+ Sécurité (onlyOwner) : Seul le compte qui a déployé le contrat peut 
+ajouter ou supprimer des capteurs. 
+ Gestion (mapping) : Utilise un mapping pour associer une adresse 
+Ethereum de capteur à un état booléen (true = autorisé, false = révoqué). 
+ Transparence (event) : Émet des événements Authorized et Revoked 
+pour permettre aux applications externes (DApps) de réagir en temps 
+réel aux changements.  
+Comment le tester/déployer 
+1. Utilisez Remix IDE, un environnement de développement en ligne pour 
+Solidity. 
+2. Copiez et collez le code ci-dessus dans un nouveau fichier .sol. 
+3. Compilez le contrat (onglet "Solidity Compiler"). 
+4. Déployez le contrat (onglet "Deploy & Run Transactions").  
+Une fois déployé, vous pouvez utiliser les fonctions authorizeSensor en 
+saisissant l'adresse du capteur (par exemple, une fausse adresse 0x123...) pour 
+l'autoriser. La fonction checkAuthorization retournera ensuite true. 
+21 
+Titre6 : Gestion de l'Identité (Self-Sovereign Identity - SSI) 
+YEKEITE TIMBA 
+Théorie : Identifiants décentralisés (DIDs) et Verifiable Credentials. 
+La Self-Sovereign Identity (SSI) est un modèle de gestion d'identité numérique 
+décentralisé qui permet aux individus de posséder et de contrôler totalement 
+leurs données personnelles, sans dépendre d'une autorité centrale. Fondée sur 
+la cryptographie et la blockchain, elle utilise des Identifiants Décentralisés 
+(DIDs) et des Verifiable Credentials (VCs) pour assurer la sécurité, la 
+confidentialité et la portabilité des identités numériques.  
+Composants Clés de l'Écosystème SSI 
+ Identifiants Décentralisés (DIDs) : Identifiants uniques, infalsifiables et 
+persistants créés par l'utilisateur, permettant d'anchorer la confiance 
+sans autorité centrale. Ils sont résolus via des registres distribués 
+(blockchain). 
+ Verifiable 
+Credentials 
+(VCs) 
+: 
+Attestations 
+numériques 
+cryptographiquement sécurisées (ex: permis de conduire numérique, 
+diplômes) émises par des tiers de confiance. 
+ Portefeuilles Numériques (Wallets) : Applications (souvent mobiles) où 
+les utilisateurs stockent et gèrent leurs VCs. 
+Fonctionnement (Triangle de Confiance) 
+1. Émetteur (Issuer) : Délivre une VCs signée numériquement au titulaire. 
+2. Titulaire (Holder - l'utilisateur) : Stocke les VCs dans son portefeuille et 
+décide de les partager. 
+3. Vérificateur (Verifier) : Vérifie l'authenticité de la VC via le DID de 
+l'émetteur, sans avoir à contacter ce dernier. 
+Avantages du SSI 
+ Confidentialité accrue : Divulgation sélective (partager uniquement les 
+informations nécessaires). 
+ Souveraineté : L'utilisateur maîtrise ses données, réduisant la 
+dépendance envers les géants du web (identité centralisée). 
+22 
+YEKEITE TIMBA 
+ Sécurité : Absence de base de données centrale, donc moins de risques 
+de fuites massives. 
+ Interopérabilité : Standards W3C assurant l'utilisation des identifiants 
+entre différentes plateformes.  
+La SSI est considérée comme une technologie de rupture pour la gestion des 
+identités dans le Web3, la DeFi et pour l'implémentation de portefeuilles 
+d'identité numériques, comme l'EUDI Wallet dans l'Union Européenne. 
+Application : Enregistrement sécurisé des dispositifs (Provisioning) sans 
+autorité centrale. 
+L'enregistrement sécurisé des dispositifs (provisioning) sans autorité centrale 
+s'appuie sur des méthodes décentralisées, cryptographiques ou de confiance 
+distribuée pour authentifier un appareil sans dépendre d'un serveur unique. 
+Ces méthodes sont cruciales pour l'IoT (Internet des Objets) et les systèmes 
+distribués. 
+Méthodes d'enregistrement sans autorité centrale : 
+ Attestation par Clés Symétriques (SAS Tokens) : Bien que souvent 
+associé à des services cloud, ce système peut être utilisé en mode 
+décentralisé où l'appareil et le serveur local partagent une clé 
+symétrique initiale. Le dispositif génère un jeton SAS (Shared Access 
+Signature) avec sa clé pour prouver son identité, la signature étant 
+vérifiée localement. 
+ Infrastructure à Clés Publiques (PKI) Décentralisée/Hybride : Bien que la 
+PKI soit généralement centralisée, des modèles décentralisés utilisent la 
+cryptographie à clé publique (Asymétrique). Chaque appareil possède 
+une paire de clés (publique/privée). L'enregistrement repose sur la 
+confiance dans la clé publique de l'appareil plutôt que sur un certificat 
+émis par une autorité unique. 
+ Approches de type "Blockchain" ou Registre Distribué : L'identifiant de 
+l'appareil et sa clé publique sont inscrits dans un registre distribué. Tout 
+nœud du réseau peut vérifier l'authenticité de l'appareil sans contacter 
+de serveur central. 
+23 
+YEKEITE TIMBA 
+ Initialisation via des protocoles de confiance locale : Utilisation de codes 
+QR, de connexions filaires directes ou de protocoles NFC pour échanger 
+des clés secrètes lors d'une phase de couplage sécurisé, transférant la 
+confiance de l'administrateur physique vers le dispositif. 
+Composants clés : 
+ Signature numérique : Utilisée pour garantir l'intégrité et l'authenticité 
+de l'appareil. 
+ Authentification : Confirmation de l'identité du dispositif via des facteurs 
+de possession (clé privée). 
+ Gestion des habilitations : Définition des droits d'accès de l'appareil dès 
+son enregistrement. 
+En l'absence d'autorité centrale, la sécurisation repose donc sur la confiance 
+cryptographique (clés pré-partagées ou asymétriques) et des procédures 
+d'initialisation sécurisées. 
+Activité : Conception d'un workflow d'authentification "Device-to-Device". 
+La conception d'un workflow d'authentification « Device-to-Device » (D2D ou 
+de dispositif à dispositif) vise à établir une confiance mutuelle entre deux 
+entités matérielles sans dépendre systématiquement d'un serveur central, 
+souvent utilisé dans l'IoT, la santé ou l'échange de fichiers local. 
+Voici une proposition de conception structurée, basée sur des standards 
+actuels. 
+1. Principes Fondamentaux 
+ Confiance mutuelle (Mutual Authentication) : Les deux dispositifs 
+doivent prouver leur identité l'un à l'autre. 
+ Échange de clés : Établir une clé de session chiffrée pour protéger les 
+échanges ultérieurs. 
+ Sécurité cryptographique : Utilisation de paires de clés (publique/privée) 
+ou de clés pré-partagées, idéalement sécurisées dans un élément 
+sécurisé ou un TEE (Trusted Execution Environment).  
+24 
+2. Workflow d'Authentification (Exemple Type) 
+YEKEITE TIMBA 
+Ce scénario utilise l'approche d'échange de certificats (type EST - Enrollment 
+over Secure Transport). 
+1. Découverte (Discovery) : Le Dispositif A (Client) détecte le Dispositif B 
+(Serveur) via Bluetooth, Wi-Fi Direct, ou NFC. 
+2. Échange de Certificats (Handshake) : A envoie son certificat signé par 
+une autorité de certification (CA) à B. B envoie le sien à A. 
+3. Vérification : A et B vérifient la validité du certificat de l'autre (signature, 
+date, révocation). 
+4. Défi-Réponse (Challenge-Response) : 
+o A génère un nombre aléatoire (nonce), le chiffre avec la clé 
+publique de B et l'envoie. 
+o B déchiffre avec sa clé privée, prouvant son identité, et répond 
+avec un défi similaire. 
+5. Établissement de la Session : Les deux dispositifs génèrent une clé 
+symétrique temporaire pour la communication sécurisée.  
+3. Technologies de Communication et Sécurité 
+ Protocoles : DTLS (Datagram Transport Layer Security) pour les 
+connexions basées sur UDP, ou TLS sur TCP. 
+ Authentification Forte : Utilisation de certificats matériels (PKI - Public 
+Key Infrastructure) ou de protocoles d'appariement (pairing) sécurisés. 
+ Scénario hors ligne (Offline) : Utilisation de codes QR générés pour 
+authentifier temporairement un appareil par un autre en local, par 
+exemple dans des contextes médicaux.  
+4. Composants de Sécurité 
+ Trust Anchor (Ancre de confiance) : Une autorité commune qui signe les 
+certificats de l'ensemble des appareils (PKI). 
+25 
+YEKEITE TIMBA 
+ Secure Storage : Stockage des clés privées dans un matériel inviolable 
+(Secure Element, HSM). 
+ Gestion des Révocations : Mécanisme (comme CRL ou OCSP) pour 
+invalider un appareil compromis.  
+5. Avantages 
+ Faible latence : Pas besoin de contacter un serveur distant à chaque 
+action. 
+ Fonctionnement hors ligne : Idéal pour les zones sans couverture 
+réseau. 
+ Sécurité accrue : La compromission d'un appareil ne compromet pas 
+l'ensemble du réseau. 
+Résumé du processus 
+text 
+Dispositif A (Client) <---> Dispositif B (Serveur/Pair) 
+1. Découverte (Bluetooth/Wi-Fi) 
+2. Échange de Certificats TLS 
+3. Vérification des identités 
+4. Échange de clés (Diffie-Hellman) 
+5. Session sécurisée D2D établie 
+Titre7 : Intégrité et Confidentialité des Données 
+Théorie : Stockage Off-chain (IPFS, Swarm) vs On-chain. 
+L'intégrité et la confidentialité des données sont deux piliers fondamentaux de 
+la cybersécurité et de la conformité (RGPD), garantissant que les informations 
+restent exactes, non altérées (intégrité) et accessibles uniquement aux 
+personnes autorisées (confidentialité). Ces principes assurent la fiabilité et la 
+26 
+YEKEITE TIMBA 
+protection des données contre les accès non autorisés, la corruption ou la 
+perte.  
+Intégrité des Données : Exactitude et Fiabilité 
+ Définition : Garantie que les données sont complètes, cohérentes et 
+exactes tout au long de leur cycle de vie. 
+ Types : Intégrité physique (stockage correct) et intégrité logique 
+(utilisation conforme dans les bases de données). 
+ Protection : Mise en œuvre de contraintes, règles de validation, 
+sauvegardes régulières et audits pour empêcher toute modification 
+accidentelle ou malveillante.  
+Confidentialité des Données : Contrôle et Accès  
+ Définition : Droit pour une personne de contrôler ses informations 
+personnelles et principe d'accès restreint aux données sensibles. 
+ Mesures techniques : Chiffrement des données (au repos et en transit), 
+authentification forte, pare-feu et contrôle des accès. 
+ Mesures organisationnelles : Politiques de confidentialité, sensibilisation 
+du personnel et procédures de gestion des risques.  
+Intégrité 
+et 
+Confidentialité 
+dans 
+la 
+Triade 
+CIA 
+Elles forment, avec la disponibilité, la triade CIA (Confidentiality, Integrity, 
+Availability), modèle de base pour la sécurité de l'information. 
+ RGPD : L'article 5 du RGPD impose d'assurer une sécurité appropriée, 
+incluant la protection contre le traitement non autorisé, la perte ou les 
+dommages. 
+ Enjeux : Une violation d'intégrité peut conduire à de mauvaises 
+décisions, tandis qu'une violation de confidentialité entraîne des risques 
+juridiques et de réputation 
+Concepts Avancés : Zero-Knowledge Proofs (ZKP) pour la confidentialité des 
+données de capteurs sensibles (santé, industrie). 
+27 
+YEKEITE TIMBA 
+Les preuves à divulgation nulle de connaissance (Zero-Knowledge Proofs ou 
+ZKP) deviennent une technologie incontournable pour sécuriser les données de 
+capteurs sensibles dans la santé et l'industrie. Elles permettent de prouver la 
+validité d'une information (ex: "la température est conforme" ou "le patient a 
+plus de 18 ans") sans révéler la donnée brute elle-même (ex: \(23,5^\circ C\) ou 
+la date de naissance exacte).  
+Voici une analyse détaillée de l'application des ZKP pour la confidentialité des 
+données : 
+1. Applications dans la Santé (Wearables & Dossiers Médicaux) 
+Les ZKP permettent le partage de données médicales (EHR) tout en respectant 
+des réglementations strictes comme le RGPD ou HIPAA. 
+ Authentification sécurisée : Vérification de l'identité du patient ou du 
+médecin sans partager le dossier complet. 
+ Données de capteurs (Wearables) : Un capteur de rythme cardiaque 
+peut prouver qu'une mesure est hors norme (déclenchement d'alerte) 
+sans transmettre les données brutes continues, préservant la vie privée. 
+ Assurances et Recherche : Validation de réclamations d'assurance ou 
+analyse de données pour la recherche médicale (ex: corrélation de 
+symptômes) sans divulguer l'identité du patient. 
+2. Applications dans l'Industrie (IoT & Industrie 4.0) 
+Dans les environnements industriels (IIoT), la ZKP assure l'intégrité des données 
+sans exposer de secrets industriels.  
+ Maintenance prédictive : Prouver qu'une machine nécessite une 
+réparation sur la base de données de capteurs, sans révéler les 
+paramètres de fonctionnement exacts qui pourraient être de nature 
+propriétaire. 
+ Authenticité de la chaîne d'approvisionnement : Vérifier qu'un produit a 
+été fabriqué dans les normes de température/pression sans partager les 
+données spécifiques de production. 
+28 
+YEKEITE TIMBA 
+ Sécurité des appareils : Authentification des capteurs IoT sur un réseau 
+blockchain sans exposer leurs clés privées.  
+3. Fonctionnement Technique et Avantages 
+Les ZKP reposent sur des protocoles cryptographiques (souvent des zk
+SNARKs), où un "prouveur" génère une preuve de validité et un "vérificateur" 
+(par exemple, un Smart Contract sur blockchain) valide cette preuve. 
+ Respect de la vie privée (Privacy-by-Design) : Les données ne quittent 
+pas l'appareil ou l'environnement sécurisé. 
+ Conformité légale : Idéal pour se conformer au RGPD car le transfert de 
+données personnelles est réduit au minimum. 
+ Sécurité accrue : Moins de risques de fuite de données lors de la 
+vérification.  
+4. Défis et Perspectives (2026) 
+Bien que puissantes, les ZKP présentent des défis techniques :  
+ Coût de calcul (Overhead) : La génération de preuves est gourmande en 
+ressources, ce qui nécessite des optimisations pour des capteurs à faible 
+puissance (IoT). 
+ Complexité de mise en œuvre : Nécessite des compétences pointues en 
+cryptographie et une infrastructure type blockchain (Edge Computing, 
+Moonchain).  
+En 2026, l'intégration des ZKP dans les systèmes IA-IoT est une tendance 
+majeure pour garantir la sécurité et la confidentialité, notamment via le "Zero
+Knowledge Machine Learning" (ZKML) 
+Activité : Architecture d'un système de stockage hybride Blockchain + IPFS. 
+L'architecture d'un système de stockage hybride combinant Blockchain et IPFS 
+(InterPlanetary File System) est conçue pour résoudre le dilemme du stockage 
+décentralisé : la blockchain assure l'intégrité et la sécurité (coûteuse), tandis 
+qu'IPFS assure le stockage de fichiers volumineux (efficace et peu coûteux).  
+29 
+YEKEITE TIMBA 
+Cette approche « off-chain » (hors chaîne) avec vérification « on-chain » (sur 
+chaîne) est idéale pour gérer des documents, des images ou des données 
+lourdes sans saturer le réseau blockchain.  
+1. Composants Clés de l'Architecture 
+ Utilisateur / Application Client : Interface par laquelle le fichier est 
+téléchargé ou consulté. 
+ IPFS (Stockage Off-Chain) : Réseau pair-à-pair (P2P) décentralisé où le 
+contenu réel est stocké. IPFS utilise l'adressage par contenu (hachage), 
+où chaque fichier est identifié par un CID (Content Identifier) unique. 
+ Blockchain (Registre On-Chain) : Réseau (ex: Ethereum) qui stocke 
+uniquement le hachage (CID) du fichier, l'adresse de l'utilisateur, et les 
+métadonnées. 
+ Smart Contracts (Contrats Intelligents) : Ils gèrent l'accès, l'ownership 
+(propriété) et la vérification de l'intégrité du fichier en comparant le 
+hachage stocké sur la blockchain avec le hachage actuel du fichier sur 
+IPFS.  
+2. Flux de Fonctionnement (Stockage et Vérification) 
+1. Dépôt du Fichier (Upload) : 
+o L'utilisateur envoie son fichier vers un nœud IPFS (ou un service de 
+pinning). 
+o IPFS stocke le fichier et renvoie un CID (hachage unique). 
+2. Enregistrement du Hachage (Blockchain) : 
+o L'application envoie le CID (et les métadonnées) à un Smart 
+Contract sur la blockchain. 
+o La transaction est validée par le réseau, garantissant que personne 
+ne peut modifier le pointeur du fichier. 
+3. Lecture du Fichier (Download) : 
+30 
+YEKEITE TIMBA 
+o L'application récupère le CID depuis la blockchain via le Smart 
+Contract. 
+o L'application demande le fichier à IPFS en utilisant ce CID. 
+o IPFS vérifie l'intégrité du fichier par hachage.  
+3. Avantages de cette Architecture Hybride 
+ Scalabilité : Les fichiers lourds ne saturent pas la blockchain. 
+ Coûts réduits : Le stockage sur IPFS est beaucoup moins cher que de 
+stocker des données directement sur la blockchain. 
+ Intégrité et Sécurité : Même si un fichier est modifié sur IPFS, son CID 
+change, ce qui le rendra différent de la référence vérifiable stockée sur la 
+blockchain (impossible de falsifier des données). 
+ Résistance à la censure : Le stockage décentralisé sur IPFS évite les 
+points de défaillance centraux.  
+4. Cas d'Usage 
+ Gestion de documents : Certificats, diplômes, contrats. 
+ NFTs : Stockage de l'image/média associée au jeton. 
+ Web3 : Hébergement de sites web décentralisés. 
+En résumé, l'architecture hybride utilise IPFS comme un "entrepôt de fichiers" 
+décentralisé et la Blockchain comme un "registre notarié" immuable pour ces 
+fichiers. 
+31 
+YEKEITE TIMBA 
+Titre 8 : Travaux Pratiques (Partie 1) - Mise en place de l'environnement 
+Pratique : Installation d'un réseau Blockchain privé (Ethereum Private Network 
+ou Hyperledger Fabric). 
+Objectif : Connecter un simulateur d'objets (ou un Raspberry Pi) au réseau. 
+Option 1 : Ethereum Private Network (Geth) 
+Idéal pour les contrats intelligents (Smart Contracts) de type Solidity, utilisant le 
+mécanisme de consensus Proof-of-Authority (Clique). 
+1. Installation du Réseau 
+1. Installer Geth : Installez le client Go Ethereum sur votre machine hôte. 
+2. Créer le fichier Genesis (genesis.json) : Ce fichier définit les paramètres 
+initiaux de la blockchain. 
+3. Initialiser la blockchain : 
+bash 
+geth --datadir ./data init genesis.json 
+4. Démarrer le nœud : 
+bash 
+geth --datadir 
+./data --networkid 
+1234 --http --http.api 
+eth,net,web3,personal,miner --miner.etherbase "VOTRE_ADRESSE_COMPTE" -
+mine 
+5. Utiliser un simulateur : Remix IDE peut être connecté via RPC 
+(http://localhost:8545) pour déployer des contrats.  
+2. Connexion d'un Raspberry Pi (Objet)  
+1. Installer Geth sur RPi : Installer Go Ethereum, idéalement sur un OS 64
+bit (Ubuntu ou Raspberry Pi OS 64). 
+2. Se connecter au réseau : Lancez Geth sur le RPi en pointant vers 
+l'adresse IP du nœud principal (bootnode). 
+32 
+bash 
+YEKEITE TIMBA 
+geth --datadir ./data --networkid 1234 --bootnodes "enode://..." 
+3. Interaction (IoT) : Utilisez web3.py (Python) sur le RPi pour envoyer des 
+données de capteurs vers le smart contract.  
+Option 2 : Hyperledger Fabric (Private Network)  
+Adapté aux cas d'usage industriels nécessitant une forte confidentialité et une 
+identité claire des participants. 
+1. Installation du Réseau (sur une machine puissante) 
+1. Prérequis : Installer Docker, Docker Compose, Go, Git, et cURL. 
+2. Télécharger les binaires : Récupérer les fabric-samples officiels. 
+3. Lancer le réseau de test : 
+bash 
+cd fabric-samples/test-network 
+./network.sh up createChannel -c mychannel -ca 
+Ce script déploie des conteneurs Docker (peers, orderer, CA). 
+2. Connexion d'un Raspberry Pi 
+1. Prérequis RPi : Utiliser un RPi 4 (4GB+) avec un OS 64-bit (Ubuntu 
+ARM64 recommandé). 
+2. Installer Docker : curl -sSL get.docker.com | sh. 
+3. Configuration : Copier les certificats cryptographiques générés par le 
+réseau de test (dans organizations/) vers le RPi pour que le nœud RPi soit 
+identifié par le Membership Service Provider (MSP). 
+4. Joindre le réseau : Lancer un nœud peer sur le RPi configuré pour se 
+connecter à l'orderer principal. 
+Résumé : Comparaison pour l'IoT 
+33 
+Caractéristique 
+Ethereum Privé (Geth) 
+YEKEITE TIMBA 
+Hyperledger Fabric 
+Idéal pour 
+IoT grand public, DApps 
+IoT Industriel, Supply Chain 
+Simulation 
+Facile (Remix/Ganache) 
+Complexe (Nécessite Docker) 
+Consensus 
+PoA (Clique) 
+Raft / BFT 
+Ressources RPi 
+Faibles à Moyennes 
+Élevées (64-bit requis) 
+Pour un simulateur simple, Ethereum avec Remix est plus rapide à mettre en 
+place. Pour un projet de chaîne logistique avec Raspberry Pi, Hyperledger Fabric 
+est plus adapté. 
+34 
+Titre 9 : Travaux Pratiques (Partie 2) - Déploiement et Test 
+YEKEITE TIMBA 
+Pratique : Déploiement d'un Smart Contract de monitoring. 
+Objectif : Simuler une attaque par injection de données et vérifier l'intégrité via 
+la Blockchain. 
+Le déploiement d'un smart contract de monitoring (surveillance) permet de 
+suivre en temps réel les événements, transactions ou l'état d'autres contrats 
+sur la blockchain. Ces contrats émettent des journaux (logs) stockés sur la 
+blockchain, essentiels pour la transparence et la sécurité. 
+Étapes de Déploiement d'un Smart Contract 
+Le processus de déploiement est similaire à tout contrat intelligent : 
+1. Développement et Compilation : Écrire le contrat (généralement en 
+Solidity) avec des fonctions émettant des événements (event) lors de 
+changements d'état, puis compiler le code. 
+2. Sélection de l'Environnement : Choisir entre un réseau de test (Testnet) 
+comme Amoy (Polygon) ou un réseau principal (Mainnet). 
+3. Déploiement : Envoyer une transaction contenant le code compilé, 
+souvent via des outils comme Hardhat ou Thirdweb. 
+4. Vérification : Vérifier le contrat sur l'explorateur de blocs (ex: Etherscan) 
+pour rendre son code source transparent et son monitoring efficace. 
+Outils de Monitoring Post-Déploiement 
+Une fois le contrat en ligne, plusieurs méthodes permettent de surveiller ses 
+activités : 
+ Events/Logs (Solidity) : La méthode native. Le contrat émet un signal 
+capturé par une application externe. 
+ Oracles : Des services comme Chainlink peuvent être utilisés pour 
+surveiller des données externes et déclencher le contrat. 
+35 
+YEKEITE TIMBA 
+ API de flux (Streams API) : Des services comme Moralis permettent de 
+surveiller les événements de n'importe quel contrat en temps réel via 
+des webhooks. 
+ Outils de sécurité : Des outils comme Slither ou MythX sont utilisés pour 
+analyser la sécurité avant et après déploiement. 
+Bonnes Pratiques 
+ Audit : Avant déploiement, il est recommandé de faire auditer le contrat 
+pour vérifier la logique. 
+ Contrôle : Intégrer des fonctionnalités de pause ou des disjoncteurs 
+("circuit breakers") pour arrêter le contrat en cas de comportement 
+anormal. 
+ Simulation : Utiliser des environnements de test pour valider les 
+événements de monitoring. 
+Un contrat de monitoring bien déployé assure une meilleure réactivité face aux 
+incidents, notamment pour les applications décentralisées (dApps) nécessitant 
+une haute fiabilité 
+36 
+Titre 10 : Éthique, Réglementation et Futur (Web3 & IoT) 
+YEKEITE TIMBA 
+Théorie : RGPD et immuabilité (le droit à l'oubli). Interopérabilité des chaînes. 
+La conciliation entre le Règlement Général sur la Protection des Données 
+(RGPD) et l'immuabilité de la blockchain représente l'un des plus grands défis 
+juridiques et techniques de 2026. Alors que le RGPD impose un « droit à l'oubli 
+» (article 17) et un « droit à la rectification » (article 16), la blockchain est 
+conçue pour ne jamais modifier ni supprimer une donnée une fois inscrite.  
+RGPD et Immuabilité : Le Conflit  
+ Le Droit à l'Oubli (Article 17) : Toute personne peut demander la 
+suppression de ses données personnelles lorsqu'elles ne sont plus 
+nécessaires. La nature « append-only » (ajout seul) de la blockchain rend 
+cela techniquement impossible sans briser la chaîne. 
+ Les Lignes Directrices 2025/2026 : Le Comité Européen de la Protection 
+des Données (CEPD), dans ses mises à jour de 2025-2026, souligne que la 
+complexité technique n'est pas une excuse. Si la conformité n'est pas 
+possible, l'utilisation de la blockchain peut être remise en question. 
+ Responsable du Traitement : Identifier le contrôleur des données 
+(Article 26) est complexe dans les blockchains publiques décentralisées. 
+Solutions Techniques pour se Conformer (2026) 
+Pour être conforme, la tendance actuelle consiste à ne jamais stocker de 
+données personnelles en clair « on-chain » (sur la chaîne). 
+1. Stockage Hors-Chaîne (Off-chain) : Les données personnelles sont 
+stockées dans une base de données traditionnelle (modifiable) et seul un 
+hachage cryptographique (une empreinte numérique) est inscrit sur la 
+blockchain. En cas de demande de droit à l'oubli, la suppression de la 
+donnée hors-chaîne rend le hachage sur la blockchain inexploitable 
+(anonymisation). 
+2. Chiffrement et Effacement des Clés : Les données sont chiffrées avant 
+d'être inscrites. La conformité est assurée par la destruction de la clé de 
+déchiffrement (effacement logique), bien que le CEPD avertisse que le 
+37 
+YEKEITE TIMBA 
+chiffrement seul peut ne pas suffire si le chiffrement est cassable dans le 
+futur. 
+3. Anonymisation : Les données sont rendues anonymes de manière 
+irréversible avant inscription. 
+4. Blockchains Privées/Permissionnées : Elles offrent un meilleur contrôle 
+en restreignant l'accès et en permettant, par consensus, de modifier des 
+registres, contrairement aux blockchains publiques (ex: Bitcoin).  
+Interopérabilité des Chaînes et RGPD  
+L'interopérabilité (la capacité de différentes blockchains à communiquer) est 
+essentielle pour la souveraineté numérique européenne et pour éviter le 
+vendor lock-in (dépendance à un fournisseur).  
+ Risques RGPD : Si des données personnelles transitent entre plusieurs 
+chaînes, le transfert doit être sécurisé et conforme à l'article 44+ du 
+RGPD (transfert hors UE). 
+ Solutions d'Interopérabilité : Les protocoles (comme Polkadot, Cosmos 
+ou l'initiative européenne EBSI) permettent de vérifier des preuves (via 
+des Zero-Knowledge Proofs) d'une chaîne à l'autre sans transférer la 
+donnée personnelle elle-même. 
+ Gouvernance : L'interopérabilité nécessite une gouvernance claire pour 
+déterminer quel acteur est responsable du traitement lors du transfert 
+de données. 
+En résumé, la conformité RGPD en 2026 exige une approche "Privacy by 
+Design", où la blockchain n'est qu'un registre de preuves et non un espace de 
+stockage de données personnelles, garantissant ainsi que le « droit à l'oubli » 
+est respecté hors-chaîne. 
+Perspectives : Économie des machines (M2M) et IA décentralisée. 
+L'économie des machines (M2M) combinée à l'IA décentralisée représente une 
+nouvelle ère numérique où les appareils connectés (IoT) ne se contentent plus 
+de transmettre des données, mais deviennent des agents économiques 
+autonomes capables de négocier, de payer et de collaborer. Cette fusion 
+38 
+YEKEITE TIMBA 
+permet de créer un écosystème où des milliards de dispositifs gèrent des 
+transactions 24/7, propulsant une économie autonome qui dépasse largement 
+l'échelle de l'interaction humain-à-humain.  
+Fondements de l'Économie des Machines et IA Décentralisée 
+ Agents IA Autonomes : Ces systèmes logiciels, propulsés par des réseaux 
+comme Fetch.ai, SingularityNET, agissent comme des acteurs 
+économiques indépendants, capables de planifier des flux de travail 
+complexes, d'interagir avec des API externes et de conclure des contrats. 
+ Paiements M2M (Machine-to-Machine) : La blockchain sert de couche 
+de coordination neutre, permettant aux machines d'échanger de la 
+valeur de manière continue, invisible et autonome. Les stablecoins, tels 
+que l'USDC, sont de plus en plus utilisés comme moyen d'échange 
+principal pour leur disponibilité 24/7. 
+ Infrastructure Décentralisée (DePIN) : Les réseaux d'infrastructures 
+physiques décentralisés, comme Flux, Render ou NuNet, permettent de 
+faire tourner l'IA en utilisant la puissance de calcul inutilisée de 
+particuliers, réduisant la dépendance envers les géants du cloud comme 
+Amazon ou Microsoft. 
+ Fabric Foundation ($ROBO) : Ce projet fournit le rail architectural pour 
+l'économie robotique, où les robots deviennent des participants 
+économiques autonomes.  
+Applications et Impact 
+ Optimisation des chaînes d'approvisionnement : L'IA autonome 
+optimise la logistique et les réseaux d'énergie en temps réel. 
+ Jumeaux Numériques Industriels : Les machines utilisent des données 
+en temps réel pour prendre des décisions collaboratives, transformant la 
+production industrielle. 
+ Transactions à Haute Fréquence : Des solutions comme la blockchain 
+Tempo sont conçues pour gérer la montée en charge des paiements 
+automatisés, tandis que les Layer 2 décentralisées (comme INTMAX) 
+visent une efficacité extrême avec la validation côté client. 
+39 
+YEKEITE TIMBA 
+L'économie des machines se concrétise à mesure que ces agents IA s'intègrent 
+dans le monde physique, permettant aux robots et aux appareils IoT de 
+travailler en toute sécurité et autonomie. 
+40 

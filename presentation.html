@@ -1,0 +1,639 @@
+<!DOCTYPE html>
+<html lang="fr" class="scroll-smooth">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Proof of Existence — Blockchain & IoT</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,200;0,300;0,400;0,500;0,600;0,700;0,800;1,300&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<script>
+tailwind.config = {
+  theme: {
+    extend: {
+      fontFamily: { sans: ['Inter','sans-serif'], mono: ['JetBrains Mono','monospace'] },
+      colors: {
+        ink: '#f5f5f7', muted: '#86868b', faint: '#424245',
+        surface: '#141414', card: '#1d1d1f', border: '#2d2d2f',
+        blue: { DEFAULT:'#2997ff', dark:'#0071e3' }
+      }
+    }
+  }
+}
+</script>
+<style>
+  *{box-sizing:border-box}
+  html{background:#000;color:#f5f5f7;-webkit-font-smoothing:antialiased}
+  ::selection{background:#2997ff;color:#fff}
+  .glass{background:rgba(29,29,31,.7);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);border:1px solid rgba(255,255,255,.08)}
+  .grad-text{background:linear-gradient(180deg,#fff 0%,#6e6e73 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+  .blue-text{background:linear-gradient(135deg,#2997ff,#30d158);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+  .reveal{opacity:0;transform:translateY(24px);transition:all .9s cubic-bezier(.16,1,.3,1)}
+  .reveal.on{opacity:1;transform:none}
+  pre{tab-size:2}
+  .token-kw{color:#ff79c6}.token-ty{color:#c5b4fe}.token-fn{color:#66d9ef}
+  .token-st{color:#a3be8c}.token-cm{color:#6272a4;font-style:italic}.token-nu{color:#f1fa8c}
+  /* nav blur */
+  nav{background:rgba(0,0,0,.75);backdrop-filter:saturate(180%) blur(20px);-webkit-backdrop-filter:saturate(180%) blur(20px);border-bottom:1px solid rgba(255,255,255,.08)}
+  /* timeline */
+  .tl-line{position:absolute;left:20px;top:0;bottom:0;width:1px;background:linear-gradient(180deg,#2997ff,transparent)}
+  /* glow orbs */
+  .orb{position:absolute;border-radius:50%;filter:blur(120px);pointer-events:none;z-index:0}
+</style>
+</head>
+<body class="font-sans min-h-screen selection:bg-blue selection:text-white overflow-x-hidden">
+
+<!-- Ambient light -->
+<div class="orb w-[700px] h-[700px] bg-blue/10 -top-80 left-1/2 -translate-x-1/2"></div>
+
+<!-- ── NAV ── -->
+<nav class="fixed top-0 inset-x-0 z-50">
+  <div class="max-w-6xl mx-auto px-6 flex items-center justify-between h-12 text-sm">
+    <span class="font-semibold tracking-wide">Blockchain & IoT</span>
+    <div class="hidden md:flex gap-8 text-muted">
+      <a href="#concept" class="hover:text-ink transition-colors">Concept</a>
+      <a href="#blockchain" class="hover:text-ink transition-colors">Blockchain</a>
+      <a href="#archi" class="hover:text-ink transition-colors">Architecture</a>
+      <a href="#code" class="hover:text-ink transition-colors">Code</a>
+      <a href="#iot" class="hover:text-ink transition-colors">IoT & Éthique</a>
+    </div>
+    <span class="text-muted text-xs">Master 1 DS-AD · 2026</span>
+  </div>
+</nav>
+
+<!-- ── HERO ── -->
+<header class="relative pt-44 pb-32 px-6 text-center overflow-hidden">
+  <p class="text-muted text-xs font-medium tracking-[0.2em] uppercase mb-5">Travaux Pratiques · Pr. YEKEITE TIMBA</p>
+  <h1 class="text-5xl md:text-7xl lg:text-8xl font-bold tracking-tight leading-none mb-6">
+    <span class="grad-text">Proof of</span><br>
+    <span class="blue-text">Existence.</span>
+  </h1>
+  <p class="text-xl md:text-2xl text-muted font-light max-w-2xl mx-auto leading-relaxed mb-10">
+    Horodatage immuable de données IoT par ancrage<br class="hidden md:block"> cryptographique sur la blockchain Ethereum.
+  </p>
+  <div class="flex flex-wrap justify-center gap-3 text-xs font-mono">
+    <span class="glass px-4 py-2 rounded-full text-muted">SHA-256</span>
+    <span class="glass px-4 py-2 rounded-full text-muted">Solidity 0.8.19</span>
+    <span class="glass px-4 py-2 rounded-full text-muted">Ethereum Sepolia</span>
+    <span class="glass px-4 py-2 rounded-full text-muted">Python / Flask</span>
+    <span class="glass px-4 py-2 rounded-full text-muted">web3.py</span>
+    <span class="glass px-4 py-2 rounded-full text-muted">Hardhat</span>
+  </div>
+</header>
+
+<!-- ── SECTION 1 : LE PROBLÈME ── -->
+<section id="concept" class="py-24 px-6">
+  <div class="max-w-5xl mx-auto">
+    <div class="reveal">
+      <p class="text-blue text-xs font-semibold tracking-widest uppercase mb-4">01 · Problématique</p>
+      <h2 class="text-4xl md:text-5xl font-bold tracking-tight mb-6">Pourquoi l'IoT centralisé est vulnérable.</h2>
+      <p class="text-muted text-lg leading-relaxed max-w-3xl mb-16">
+        Dans un réseau IoT classique, toutes les données (images de surveillance, capteurs industriels) transitent vers un serveur central. Ce serveur constitue un <strong class="text-ink">Single Point of Failure</strong> : un administrateur malveillant ou une attaque peut modifier l'horodatage ou le contenu d'une photo après coup. Comment prouver devant un tribunal qu'une image n'a pas été falsifiée ?
+      </p>
+    </div>
+
+    <!-- Diagramme comparatif -->
+    <div class="grid md:grid-cols-2 gap-6 reveal">
+      <!-- Avant -->
+      <div class="glass rounded-3xl p-8 relative overflow-hidden">
+        <div class="absolute top-0 right-0 w-40 h-40 bg-red-500/10 rounded-full blur-3xl"></div>
+        <div class="flex items-center gap-3 mb-6">
+          <div class="w-8 h-8 rounded-full bg-red-500/20 flex items-center justify-center">
+            <svg class="w-4 h-4 text-red-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+          </div>
+          <span class="font-semibold">Modèle centralisé (vulnérable)</span>
+        </div>
+        <!-- SVG flow centralisé -->
+        <svg viewBox="0 0 320 140" class="w-full mb-6" xmlns="http://www.w3.org/2000/svg">
+          <rect x="10" y="50" width="80" height="40" rx="8" fill="#1d1d1f" stroke="#3a3a3c" stroke-width="1.5"/>
+          <text x="50" y="65" fill="#86868b" font-size="9" text-anchor="middle" font-family="Inter">📷 Caméra</text>
+          <text x="50" y="78" fill="#f5f5f7" font-size="8" text-anchor="middle" font-family="Inter">IoT Device</text>
+          <line x1="90" y1="70" x2="130" y2="70" stroke="#3a3a3c" stroke-width="1.5" marker-end="url(#arr)"/>
+          <rect x="130" y="45" width="80" height="50" rx="8" fill="#3a1a1a" stroke="#ef4444" stroke-width="1.5"/>
+          <text x="170" y="63" fill="#ef4444" font-size="9" text-anchor="middle" font-family="Inter">🖥 Serveur</text>
+          <text x="170" y="75" fill="#86868b" font-size="8" text-anchor="middle" font-family="Inter">Central</text>
+          <text x="170" y="87" fill="#ef4444" font-size="7" text-anchor="middle" font-family="Inter">(falsifiable)</text>
+          <line x1="210" y1="70" x2="250" y2="70" stroke="#3a3a3c" stroke-width="1.5" marker-end="url(#arr)"/>
+          <rect x="250" y="50" width="60" height="40" rx="8" fill="#1d1d1f" stroke="#3a3a3c" stroke-width="1.5"/>
+          <text x="280" y="65" fill="#86868b" font-size="9" text-anchor="middle" font-family="Inter">Base de</text>
+          <text x="280" y="78" fill="#86868b" font-size="9" text-anchor="middle" font-family="Inter">données</text>
+          <defs><marker id="arr" markerWidth="6" markerHeight="6" refX="3" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="#3a3a3c"/></marker></defs>
+        </svg>
+        <ul class="space-y-2 text-sm text-muted">
+          <li class="flex gap-2"><span class="text-red-400 shrink-0">✗</span>Horodatage contrôlé par l'administrateur</li>
+          <li class="flex gap-2"><span class="text-red-400 shrink-0">✗</span>Donnée modifiable en base de données</li>
+          <li class="flex gap-2"><span class="text-red-400 shrink-0">✗</span>Aucune traçabilité cryptographique</li>
+        </ul>
+      </div>
+
+      <!-- Après -->
+      <div class="glass rounded-3xl p-8 relative overflow-hidden">
+        <div class="absolute top-0 right-0 w-40 h-40 bg-blue/10 rounded-full blur-3xl"></div>
+        <div class="flex items-center gap-3 mb-6">
+          <div class="w-8 h-8 rounded-full bg-blue/20 flex items-center justify-center">
+            <svg class="w-4 h-4 text-blue" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>
+          </div>
+          <span class="font-semibold">Proof of Existence (immuable)</span>
+        </div>
+        <svg viewBox="0 0 320 140" class="w-full mb-6" xmlns="http://www.w3.org/2000/svg">
+          <rect x="10" y="50" width="70" height="40" rx="8" fill="#1d1d1f" stroke="#3a3a3c" stroke-width="1.5"/>
+          <text x="45" y="66" fill="#86868b" font-size="9" text-anchor="middle" font-family="Inter">📷 Image</text>
+          <text x="45" y="79" fill="#f5f5f7" font-size="8" text-anchor="middle" font-family="Inter">SHA-256</text>
+          <line x1="80" y1="70" x2="115" y2="70" stroke="#2997ff" stroke-width="1.5" marker-end="url(#barr)"/>
+          <rect x="115" y="45" width="80" height="50" rx="8" fill="#0a1929" stroke="#2997ff" stroke-width="1.5"/>
+          <text x="155" y="63" fill="#2997ff" font-size="9" text-anchor="middle" font-family="Inter">🐍 Flask</text>
+          <text x="155" y="75" fill="#86868b" font-size="8" text-anchor="middle" font-family="Inter">Signe tx</text>
+          <text x="155" y="87" fill="#2997ff" font-size="7" text-anchor="middle" font-family="Inter">web3.py</text>
+          <line x1="195" y1="70" x2="230" y2="70" stroke="#2997ff" stroke-width="1.5" marker-end="url(#barr)"/>
+          <rect x="230" y="42" width="80" height="56" rx="8" fill="#0d2010" stroke="#30d158" stroke-width="1.5"/>
+          <text x="270" y="62" fill="#30d158" font-size="9" text-anchor="middle" font-family="Inter">⛓ Smart</text>
+          <text x="270" y="74" fill="#30d158" font-size="9" text-anchor="middle" font-family="Inter">Contract</text>
+          <text x="270" y="88" fill="#86868b" font-size="7" text-anchor="middle" font-family="Inter">Ethereum</text>
+          <defs><marker id="barr" markerWidth="6" markerHeight="6" refX="3" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="#2997ff"/></marker></defs>
+        </svg>
+        <ul class="space-y-2 text-sm text-muted">
+          <li class="flex gap-2"><span class="text-green-400 shrink-0">✓</span>Timestamp fourni par le réseau (block.timestamp)</li>
+          <li class="flex gap-2"><span class="text-green-400 shrink-0">✓</span>Hash immuable sur 10 000+ nœuds</li>
+          <li class="flex gap-2"><span class="text-green-400 shrink-0">✓</span>Vérifiable par n'importe qui, pour toujours</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── SECTION 2 : SHA-256 ── -->
+<section class="py-24 px-6 bg-surface/50">
+  <div class="max-w-5xl mx-auto">
+    <div class="reveal">
+      <p class="text-blue text-xs font-semibold tracking-widest uppercase mb-4">02 · Cryptographie</p>
+      <h2 class="text-4xl md:text-5xl font-bold tracking-tight mb-6">L'empreinte SHA-256.</h2>
+      <p class="text-muted text-lg leading-relaxed max-w-3xl mb-12">
+        SHA-256 (Secure Hash Algorithm 256 bits) est une fonction mathématique à sens unique. Elle transforme n'importe quel fichier en une chaîne fixe de <strong class="text-ink">64 caractères hexadécimaux</strong>. Modifier un seul pixel change intégralement le hash (effet avalanche). Il est <strong class="text-ink">computationnellement impossible</strong> de retrouver le fichier original à partir de son hash.
+      </p>
+    </div>
+
+    <!-- Visualisation SHA-256 -->
+    <div class="glass rounded-3xl p-8 md:p-12 reveal">
+      <div class="grid md:grid-cols-3 gap-8 items-center">
+        <div class="text-center">
+          <div class="w-20 h-20 mx-auto rounded-2xl bg-card border border-border flex items-center justify-center text-4xl mb-4">📷</div>
+          <p class="text-sm font-semibold text-ink mb-1">surveillance_cam01.jpg</p>
+          <p class="text-xs text-muted">4.7 MB · JPEG · 4K</p>
+          <div class="mt-3 p-2 rounded-lg bg-card text-xs font-mono text-muted">
+            FF D8 FF E0 00 10 4A 46...<br>00 E0 00 01 00 00 00 48...
+          </div>
+        </div>
+        <div class="flex flex-col items-center gap-3">
+          <div class="w-full h-0.5 bg-gradient-to-r from-transparent via-blue to-transparent hidden md:block"></div>
+          <div class="glass rounded-2xl px-6 py-4 text-center">
+            <p class="text-xs text-muted mb-1">Fonction de hachage</p>
+            <p class="text-blue font-semibold text-sm">SHA-256</p>
+            <p class="text-xs text-muted mt-1">hashlib.sha256(bytes)</p>
+          </div>
+          <div class="w-full h-0.5 bg-gradient-to-r from-transparent via-blue to-transparent hidden md:block"></div>
+          <p class="text-xs text-muted">→ Toujours 32 octets (256 bits)</p>
+        </div>
+        <div class="text-center">
+          <div class="glass rounded-2xl p-4 mb-4">
+            <p class="text-xs text-muted mb-2">Hash résultant (bytes32)</p>
+            <p class="font-mono text-xs text-green-400 break-all leading-relaxed">
+              a3f2bc1d8e7f4a2b<br>
+              9c3d5e1f6a8b2c4d<br>
+              7e9f1a3b5c7d9e1f<br>
+              2a4b6c8d0e2f4a6b
+            </p>
+          </div>
+          <p class="text-xs text-muted">64 chars hex = 32 octets</p>
+          <p class="text-xs text-muted">Envoyés on-chain → <strong class="text-ink">gas minimal</strong></p>
+        </div>
+      </div>
+
+      <!-- Propriétés -->
+      <div class="grid grid-cols-2 md:grid-cols-4 gap-4 mt-10 pt-8 border-t border-border">
+        <div class="text-center">
+          <p class="text-2xl mb-2">🔁</p>
+          <p class="text-sm font-semibold text-ink">Déterministe</p>
+          <p class="text-xs text-muted mt-1">Même fichier → même hash toujours</p>
+        </div>
+        <div class="text-center">
+          <p class="text-2xl mb-2">💥</p>
+          <p class="text-sm font-semibold text-ink">Effet Avalanche</p>
+          <p class="text-xs text-muted mt-1">1 pixel modifié → hash totalement différent</p>
+        </div>
+        <div class="text-center">
+          <p class="text-2xl mb-2">🚫</p>
+          <p class="text-sm font-semibold text-ink">Irréversible</p>
+          <p class="text-xs text-muted mt-1">Impossible de retrouver le fichier depuis le hash</p>
+        </div>
+        <div class="text-center">
+          <p class="text-2xl mb-2">⚡</p>
+          <p class="text-sm font-semibold text-ink">Rapide</p>
+          <p class="text-xs text-muted mt-1">Calcul en millisecondes, même sur IoT</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── SECTION 3 : BLOCKCHAIN ── -->
+<section id="blockchain" class="py-24 px-6">
+  <div class="max-w-5xl mx-auto">
+    <div class="reveal">
+      <p class="text-blue text-xs font-semibold tracking-widest uppercase mb-4">03 · Fondamentaux</p>
+      <h2 class="text-4xl md:text-5xl font-bold tracking-tight mb-6">La Blockchain expliquée.</h2>
+      <p class="text-muted text-lg leading-relaxed max-w-3xl mb-12">
+        Une blockchain est un <strong class="text-ink">registre distribué (DLT)</strong> partagé entre des milliers de nœuds indépendants. Les données y sont organisées en blocs, chaînés cryptographiquement. Modifier un bloc pasé invalide toute la chaîne suivante, rendant la falsification économiquement impossible.
+      </p>
+    </div>
+
+    <!-- Diagramme Blockchain -->
+    <div class="overflow-x-auto reveal">
+      <div class="glass rounded-3xl p-8 min-w-[600px]">
+        <p class="text-xs text-muted uppercase tracking-widest mb-6">Structure de la chaîne de blocs</p>
+        <div class="flex items-stretch gap-0">
+          <!-- Bloc Genesis -->
+          <div class="flex-1 bg-card rounded-2xl p-4 border border-blue/30">
+            <p class="text-xs text-blue font-mono mb-2">Bloc #0 (Genesis)</p>
+            <div class="space-y-1 text-xs font-mono">
+              <p class="text-muted">prev_hash:</p>
+              <p class="text-faint">000000...0000</p>
+              <p class="text-muted mt-2">data:</p>
+              <p class="text-ink">"Genesis Block"</p>
+              <p class="text-muted mt-2">timestamp:</p>
+              <p class="text-ink">1714000000</p>
+              <p class="text-muted mt-2">hash:</p>
+              <p class="text-green-400 break-all">3a7f9b2c...</p>
+            </div>
+          </div>
+          <!-- Arrow -->
+          <div class="flex items-center px-3 shrink-0">
+            <svg width="40" height="20" viewBox="0 0 40 20"><path d="M0 10 L32 10" stroke="#2997ff" stroke-width="1.5"/><path d="M28 6 L36 10 L28 14" fill="#2997ff"/></svg>
+          </div>
+          <!-- Bloc 1 -->
+          <div class="flex-1 bg-card rounded-2xl p-4 border border-border">
+            <p class="text-xs text-muted font-mono mb-2">Bloc #1</p>
+            <div class="space-y-1 text-xs font-mono">
+              <p class="text-muted">prev_hash:</p>
+              <p class="text-green-400 break-all">3a7f9b2c...</p>
+              <p class="text-muted mt-2">data:</p>
+              <p class="text-ink">stamp(hash_img)</p>
+              <p class="text-muted mt-2">timestamp:</p>
+              <p class="text-ink">1746370000</p>
+              <p class="text-muted mt-2">hash:</p>
+              <p class="text-yellow-400 break-all">f8e21c4d...</p>
+            </div>
+          </div>
+          <!-- Arrow -->
+          <div class="flex items-center px-3 shrink-0">
+            <svg width="40" height="20" viewBox="0 0 40 20"><path d="M0 10 L32 10" stroke="#2997ff" stroke-width="1.5"/><path d="M28 6 L36 10 L28 14" fill="#2997ff"/></svg>
+          </div>
+          <!-- Bloc 2 -->
+          <div class="flex-1 bg-card rounded-2xl p-4 border border-border">
+            <p class="text-xs text-muted font-mono mb-2">Bloc #2</p>
+            <div class="space-y-1 text-xs font-mono">
+              <p class="text-muted">prev_hash:</p>
+              <p class="text-yellow-400 break-all">f8e21c4d...</p>
+              <p class="text-muted mt-2">data:</p>
+              <p class="text-ink">verify(hash)</p>
+              <p class="text-muted mt-2">timestamp:</p>
+              <p class="text-ink">1746370120</p>
+              <p class="text-muted mt-2">hash:</p>
+              <p class="text-purple-400 break-all">b3d94e7a...</p>
+            </div>
+          </div>
+          <!-- Arrow -->
+          <div class="flex items-center px-3 shrink-0">
+            <svg width="40" height="20" viewBox="0 0 40 20"><path d="M0 10 L32 10" stroke="#6e6e73" stroke-width="1.5" stroke-dasharray="4"/><path d="M28 6 L36 10 L28 14" fill="#6e6e73"/></svg>
+          </div>
+          <!-- Next -->
+          <div class="flex items-center px-2">
+            <p class="text-muted text-xs">···</p>
+          </div>
+        </div>
+        <p class="text-xs text-muted mt-6 text-center">Si un attaquant modifie Bloc #1 → son hash change → Bloc #2 est invalidé → cascade d'invalidation sur toute la chaîne.</p>
+      </div>
+    </div>
+
+    <!-- Mécanisme de consensus -->
+    <div class="grid md:grid-cols-3 gap-6 mt-8 reveal">
+      <div class="glass rounded-2xl p-6">
+        <p class="text-xl mb-3">⚡</p>
+        <h3 class="font-semibold mb-2">Proof of Stake (PoS)</h3>
+        <p class="text-xs text-muted leading-relaxed">Ethereum utilise le PoS depuis 2022. Les validateurs misent des ETH en garantie. Idéal pour l'IoT : consommation énergétique réduite de ~99.95% vs Proof of Work.</p>
+      </div>
+      <div class="glass rounded-2xl p-6">
+        <p class="text-xl mb-3">🔗</p>
+        <h3 class="font-semibold mb-2">Réseau distribué</h3>
+        <p class="text-xs text-muted leading-relaxed">Notre contrat tourne sur Ethereum Sepolia : un testnet avec des milliers de nœuds indépendants. Aucune entité ne contrôle le réseau. La donnée est répliquée partout.</p>
+      </div>
+      <div class="glass rounded-2xl p-6">
+        <p class="text-xl mb-3">⛽</p>
+        <h3 class="font-semibold mb-2">Le Gas (frais)</h3>
+        <p class="text-xs text-muted leading-relaxed">Chaque opération coûte du "gas" payé en ETH. Stocker 32 octets (notre hash) coûte ~21 000 gas (≈ 0.0005 ETH). Lire la blockchain est toujours gratuit.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── SECTION 4 : ARCHITECTURE ── -->
+<section id="archi" class="py-24 px-6 bg-surface/50">
+  <div class="max-w-5xl mx-auto">
+    <div class="reveal">
+      <p class="text-blue text-xs font-semibold tracking-widest uppercase mb-4">04 · Architecture</p>
+      <h2 class="text-4xl md:text-5xl font-bold tracking-tight mb-6">Une DApp en 3 couches.</h2>
+      <p class="text-muted text-lg leading-relaxed max-w-3xl mb-12">Inspirée du modèle Edge/Fog/Cloud du cours (Titre 4), l'architecture découple l'interface, la logique métier et le registre immuable.</p>
+    </div>
+    <div class="grid md:grid-cols-3 gap-4 reveal">
+      <div class="glass rounded-3xl p-7 border-t-2 border-muted/30">
+        <p class="text-xs text-muted font-mono mb-3">COUCHE 1 · EDGE</p>
+        <div class="text-3xl mb-4">🌐</div>
+        <h3 class="text-lg font-semibold mb-3">Interface Web</h3>
+        <p class="text-xs text-muted leading-relaxed mb-4">Le navigateur calcule le SHA-256 localement via l'API <code class="text-blue">crypto.subtle.digest()</code>. L'image ne quitte jamais l'appareil — seul le hash (32 octets) est transmis au backend.</p>
+        <div class="border-t border-border pt-4 space-y-1 text-xs font-mono text-muted">
+          <p>HTML5 · Vanilla JS</p>
+          <p>SubtleCrypto API</p>
+          <p>Drag &amp; Drop · FileReader</p>
+        </div>
+      </div>
+      <div class="glass rounded-3xl p-7 border-t-2 border-blue/50">
+        <p class="text-xs text-blue font-mono mb-3">COUCHE 2 · FOG</p>
+        <div class="text-3xl mb-4">🐍</div>
+        <h3 class="text-lg font-semibold mb-3">Backend Flask</h3>
+        <p class="text-xs text-muted leading-relaxed mb-4">Le serveur Python est la passerelle Web3. Il reçoit le hash, construit la transaction Ethereum, la signe cryptographiquement avec la clé privée du wallet et la diffuse au réseau Sepolia.</p>
+        <div class="border-t border-border pt-4 space-y-1 text-xs font-mono text-muted">
+          <p>Python 3.11 · Flask</p>
+          <p>web3.py · python-dotenv</p>
+          <p>hashlib · eth-account</p>
+        </div>
+      </div>
+      <div class="glass rounded-3xl p-7 border-t-2 border-green-500/50">
+        <p class="text-xs text-green-400 font-mono mb-3">COUCHE 3 · CLOUD</p>
+        <div class="text-3xl mb-4">⛓️</div>
+        <h3 class="text-lg font-semibold mb-3">Blockchain Ethereum</h3>
+        <p class="text-xs text-muted leading-relaxed mb-4">Le Smart Contract stocke de façon permanente le hash, l'adresse du wallet (<code class="text-green-400">msg.sender</code>) et l'heure du bloc (<code class="text-green-400">block.timestamp</code>) fournie par le réseau — non falsifiable.</p>
+        <div class="border-t border-border pt-4 space-y-1 text-xs font-mono text-muted">
+          <p>Solidity 0.8.19 · EVM</p>
+          <p>Ethereum Sepolia testnet</p>
+          <p>Hardhat · Infura RPC</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Flux complet -->
+    <div class="glass rounded-3xl p-8 mt-8 reveal">
+      <p class="text-xs text-muted uppercase tracking-widest mb-6">Flux complet d'une preuve — de la photo à la blockchain</p>
+      <div class="relative pl-12">
+        <div class="tl-line"></div>
+        <div class="space-y-8">
+          <div class="relative">
+            <div class="absolute -left-12 w-10 h-10 rounded-full bg-card border border-blue flex items-center justify-center text-sm font-bold text-blue">1</div>
+            <h4 class="font-semibold mb-1">Sélection de l'image</h4>
+            <p class="text-sm text-muted">L'utilisateur glisse une image dans l'interface. Le navigateur lit le fichier en mémoire (FileReader API) sans upload.</p>
+          </div>
+          <div class="relative">
+            <div class="absolute -left-12 w-10 h-10 rounded-full bg-card border border-blue flex items-center justify-center text-sm font-bold text-blue">2</div>
+            <h4 class="font-semibold mb-1">Calcul local du hash</h4>
+            <p class="text-sm text-muted"><code class="text-blue text-xs">crypto.subtle.digest('SHA-256', buffer)</code> — résultat converti en hex 64 chars. L'image reste sur la machine.</p>
+          </div>
+          <div class="relative">
+            <div class="absolute -left-12 w-10 h-10 rounded-full bg-card border border-blue flex items-center justify-center text-sm font-bold text-blue">3</div>
+            <h4 class="font-semibold mb-1">Envoi au backend Flask</h4>
+            <p class="text-sm text-muted"><code class="text-blue text-xs">POST /stamp {hash: "0xabc..."}</code> — 32 octets transmis via l'API REST.</p>
+          </div>
+          <div class="relative">
+            <div class="absolute -left-12 w-10 h-10 rounded-full bg-card border border-blue flex items-center justify-center text-sm font-bold text-blue">4</div>
+            <h4 class="font-semibold mb-1">Signature &amp; diffusion</h4>
+            <p class="text-sm text-muted">Python signe la transaction avec la clé privée (<code class="text-blue text-xs">account.sign_transaction(tx)</code>) et l'envoie au nœud Infura Sepolia.</p>
+          </div>
+          <div class="relative">
+            <div class="absolute -left-12 w-10 h-10 rounded-full bg-card border border-green-400 flex items-center justify-center text-sm font-bold text-green-400">5</div>
+            <h4 class="font-semibold mb-1">Minage &amp; preuve immuable</h4>
+            <p class="text-sm text-muted">Le réseau Ethereum mine la transaction (~12 secondes). Le Smart Contract enregistre <code class="text-green-400 text-xs">timestamps[hash] = block.timestamp</code>. La preuve est permanente.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── SECTION 5 : CODE ── -->
+<section id="code" class="py-24 px-6">
+  <div class="max-w-5xl mx-auto">
+    <div class="reveal">
+      <p class="text-blue text-xs font-semibold tracking-widest uppercase mb-4">05 · Code</p>
+      <h2 class="text-4xl md:text-5xl font-bold tracking-tight mb-6">Le Smart Contract Solidity.</h2>
+      <p class="text-muted text-lg leading-relaxed max-w-3xl mb-10">Déployé sur Ethereum Sepolia à l'adresse <a href="https://sepolia.etherscan.io/address/0xa4D9413b7659a9F02F2932C7cA989a75f187Ad50" class="text-blue hover:underline" target="_blank">0xa4D9413b...87Ad50</a>. Le code est immuable une fois déployé — personne ne peut le modifier, même l'auteur.</p>
+    </div>
+    <div class="rounded-2xl overflow-hidden border border-border reveal">
+      <div class="bg-card px-5 py-3 flex items-center gap-3 border-b border-border">
+        <div class="flex gap-1.5"><div class="w-3 h-3 rounded-full bg-red-500"></div><div class="w-3 h-3 rounded-full bg-yellow-500"></div><div class="w-3 h-3 rounded-full bg-green-500"></div></div>
+        <span class="text-xs font-mono text-muted mx-auto">contracts/Timestamping.sol</span>
+      </div>
+      <pre class="p-6 text-xs md:text-sm overflow-x-auto leading-loose" style="background:#0a0a0b"><code class="font-mono"><span class="token-cm">// SPDX-License-Identifier: MIT</span>
+<span class="token-kw">pragma solidity</span> ^<span class="token-nu">0.8.19</span>;
+
+<span class="token-cm">/**
+ * @title  Timestamping — Proof of Existence
+ * @notice Ancrage immuable de l'empreinte SHA-256 d'un fichier
+ *         sur la blockchain Ethereum. L'heure est fournie par
+ *         block.timestamp : impossible à falsifier.
+ */</span>
+<span class="token-kw">contract</span> Timestamping {
+
+    <span class="token-cm">// hash → horodatage UNIX (0 = jamais enregistré)</span>
+    <span class="token-ty">mapping</span>(<span class="token-ty">bytes32</span> =&gt; <span class="token-ty">uint256</span>) <span class="token-kw">public</span> timestamps;
+
+    <span class="token-cm">// hash → adresse du wallet qui a soumis la preuve</span>
+    <span class="token-ty">mapping</span>(<span class="token-ty">bytes32</span> =&gt; <span class="token-ty">address</span>)  <span class="token-kw">public</span> owners;
+
+    <span class="token-cm">// Événement indexé — visible gratuitement depuis Etherscan</span>
+    <span class="token-kw">event</span> <span class="token-fn">HashStamped</span>(
+        <span class="token-ty">bytes32</span> <span class="token-kw">indexed</span> fileHash,
+        <span class="token-ty">address</span> <span class="token-kw">indexed</span> owner,
+        <span class="token-ty">uint256</span>         timestamp
+    );
+
+    <span class="token-kw">function</span> <span class="token-fn">stamp</span>(<span class="token-ty">bytes32</span> _hash) <span class="token-kw">external</span> {
+        <span class="token-cm">// Garantit l'unicité : pas de réécriture possible</span>
+        <span class="token-fn">require</span>(timestamps[_hash] == <span class="token-nu">0</span>, <span class="token-st">"Deja enregistre"</span>);
+
+        <span class="token-cm">// block.timestamp = secondes depuis epoch, fourni par le réseau</span>
+        timestamps[_hash] = <span class="token-kw">block</span>.timestamp;
+        owners[_hash]     = <span class="token-kw">msg</span>.sender;
+
+        <span class="token-kw">emit</span> <span class="token-fn">HashStamped</span>(_hash, <span class="token-kw">msg</span>.sender, <span class="token-kw">block</span>.timestamp);
+    }
+
+    <span class="token-cm">/// @notice Vérification gratuite (lecture seule, 0 gas)</span>
+    <span class="token-kw">function</span> <span class="token-fn">verify</span>(<span class="token-ty">bytes32</span> _hash) <span class="token-kw">external</span> <span class="token-kw">view</span>
+        <span class="token-kw">returns</span> (<span class="token-ty">bool</span> exists, <span class="token-ty">uint256</span> ts, <span class="token-ty">address</span> owner)
+    {
+        ts    = timestamps[_hash];
+        owner = owners[_hash];
+        exists = ts != <span class="token-nu">0</span>;
+    }
+}</code></pre>
+    </div>
+
+    <!-- Backend Python -->
+    <div class="mt-8 rounded-2xl overflow-hidden border border-border reveal">
+      <div class="bg-card px-5 py-3 flex items-center gap-3 border-b border-border">
+        <div class="flex gap-1.5"><div class="w-3 h-3 rounded-full bg-red-500"></div><div class="w-3 h-3 rounded-full bg-yellow-500"></div><div class="w-3 h-3 rounded-full bg-green-500"></div></div>
+        <span class="text-xs font-mono text-muted mx-auto">app/app.py — route /stamp</span>
+      </div>
+      <pre class="p-6 text-xs md:text-sm overflow-x-auto leading-loose" style="background:#0a0a0b"><code class="font-mono"><span class="token-cm"># web3.py se connecte au testnet Sepolia via Infura RPC</span>
+w3      = Web3(Web3.HTTPProvider(RPC_URL))
+account = w3.eth.account.from_key(PRIVATE_KEY)
+
+<span class="token-kw">@app</span>.route(<span class="token-st">"/stamp"</span>, methods=[<span class="token-st">"POST"</span>])
+<span class="token-kw">def</span> <span class="token-fn">stamp</span>():
+    file_bytes = request.files[<span class="token-st">"file"</span>].read()
+
+    <span class="token-cm"># Double hachage : client (SubtleCrypto) + serveur (hashlib)</span>
+    file_hash = hashlib.sha256(file_bytes).digest()  <span class="token-cm"># bytes32</span>
+
+    <span class="token-cm"># Construction de la transaction vers le Smart Contract</span>
+    tx = contract.functions.stamp(file_hash).build_transaction({
+        <span class="token-st">"from"</span>  : account.address,
+        <span class="token-st">"nonce"</span> : w3.eth.get_transaction_count(account.address),
+        <span class="token-st">"gas"</span>   : <span class="token-nu">100_000</span>,
+    })
+
+    <span class="token-cm"># Signature locale — la clé privée ne quitte jamais le serveur</span>
+    signed = account.sign_transaction(tx)
+
+    <span class="token-cm"># Diffusion au réseau Ethereum</span>
+    tx_hash = w3.eth.send_raw_transaction(signed.raw_transaction)
+
+    <span class="token-cm"># Attente de la confirmation (1 bloc ≈ 12 secondes)</span>
+    receipt = w3.eth.wait_for_transaction_receipt(tx_hash, timeout=<span class="token-nu">120</span>)
+    <span class="token-kw">return</span> jsonify({<span class="token-st">"tx_hash"</span>: tx_hash.hex(), <span class="token-st">"block"</span>: receipt.blockNumber})</code></pre>
+    </div>
+  </div>
+</section>
+
+<!-- ── SECTION 6 : IoT & Cours ── -->
+<section id="iot" class="py-24 px-6 bg-surface/50">
+  <div class="max-w-5xl mx-auto">
+    <div class="reveal">
+      <p class="text-blue text-xs font-semibold tracking-widest uppercase mb-4">06 · Enjeux IoT</p>
+      <h2 class="text-4xl md:text-5xl font-bold tracking-tight mb-6">Ce projet dans le contexte du cours.</h2>
+    </div>
+    <div class="grid md:grid-cols-2 gap-6 reveal">
+      <div class="glass rounded-2xl p-7">
+        <p class="text-xs text-muted font-mono mb-3">TITRE 1 · Vulnérabilités IoT</p>
+        <h3 class="font-semibold mb-3">Réponse aux attaques par injection</h3>
+        <p class="text-sm text-muted leading-relaxed">Les botnets comme Mirai exploitent la confiance aveugle accordée aux données IoT. Proof of Existence brise ce modèle : même si un attaquant intercepte et modifie une image en transit, le hash recalculé ne correspondra jamais à celui gravé on-chain. La falsification est mathématiquement détectable.</p>
+      </div>
+      <div class="glass rounded-2xl p-7">
+        <p class="text-xs text-muted font-mono mb-3">TITRE 2 · Fondamentaux Blockchain</p>
+        <h3 class="font-semibold mb-3">DLT + Merkle Tree en pratique</h3>
+        <p class="text-sm text-muted leading-relaxed">Notre hash est intégré dans les Merkle Trees d'Ethereum. Chaque bloc contient le hash Merkle de toutes ses transactions. Modifier notre preuve exigerait de recalculer l'ensemble de la chaîne depuis ce bloc — impossible sur un réseau de milliers de validateurs.</p>
+      </div>
+      <div class="glass rounded-2xl p-7">
+        <p class="text-xs text-muted font-mono mb-3">TITRE 4 · Architecture Hybride</p>
+        <h3 class="font-semibold mb-3">Edge → Fog → Cloud décentralisé</h3>
+        <p class="text-sm text-muted leading-relaxed">Le hachage en Edge (navigateur) réduit la bande passante à 32 octets. Flask en Fog centralise la signature. Ethereum en Cloud distribué garantit l'immuabilité — exactement le modèle Edge/Fog/Cloud du cours, avec la blockchain remplaçant le cloud centralisé.</p>
+      </div>
+      <div class="glass rounded-2xl p-7">
+        <p class="text-xs text-muted font-mono mb-3">TITRE 5 · Smart Contracts EVM</p>
+        <h3 class="font-semibold mb-3">Automatisation de la sécurité</h3>
+        <p class="text-sm text-muted leading-relaxed">Le contrat utilise <code class="text-blue text-xs">require()</code> (contrôle d'entrée), <code class="text-blue text-xs">emit</code> (traçabilité événementielle) et l'immutabilité de l'EVM (pas de backdoor). Il implémente le pattern Checks-Effects-Interactions pour éviter les attaques de réentrance.</p>
+      </div>
+    </div>
+
+    <!-- RGPD -->
+    <div class="glass rounded-3xl p-8 mt-8 reveal">
+      <div class="flex items-start gap-6">
+        <div class="text-4xl shrink-0">⚖️</div>
+        <div>
+          <p class="text-xs text-muted font-mono mb-2">TITRE 10 · Éthique & RGPD</p>
+          <h3 class="text-xl font-semibold mb-3">Conformité RGPD par conception</h3>
+          <p class="text-sm text-muted leading-relaxed mb-4">La blockchain est immuable, mais le RGPD impose un droit à l'oubli (Art. 17). Ce projet est conforme car <strong class="text-ink">aucune donnée personnelle n'est stockée on-chain</strong>. Seul le hash SHA-256 y figure — une empreinte anonyme et irréversible. Supprimer l'image originale rend le hash inutilisable, sans briser la chaîne.</p>
+          <div class="grid grid-cols-3 gap-4 mt-4">
+            <div class="bg-card rounded-xl p-4 text-center">
+              <p class="text-green-400 font-semibold text-sm mb-1">✓ On-chain</p>
+              <p class="text-xs text-muted">Hash SHA-256<br>Timestamp<br>Adresse wallet</p>
+            </div>
+            <div class="flex items-center justify-center text-muted">→</div>
+            <div class="bg-card rounded-xl p-4 text-center">
+              <p class="text-red-400 font-semibold text-sm mb-1">✗ Jamais on-chain</p>
+              <p class="text-xs text-muted">Image originale<br>Métadonnées EXIF<br>Données personnelles</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── SECTION 7 : Structure ── -->
+<section class="py-24 px-6">
+  <div class="max-w-5xl mx-auto">
+    <div class="reveal">
+      <p class="text-blue text-xs font-semibold tracking-widest uppercase mb-4">07 · Structure du Projet</p>
+      <h2 class="text-4xl font-bold tracking-tight mb-10">Arborescence complète.</h2>
+    </div>
+    <div class="grid md:grid-cols-2 gap-8 items-start reveal">
+      <div class="rounded-2xl overflow-hidden border border-border">
+        <div class="bg-card px-5 py-3 border-b border-border">
+          <span class="text-xs font-mono text-muted">proof-of-existence/</span>
+        </div>
+        <pre class="p-6 text-xs font-mono leading-7" style="background:#0a0a0b"><code><span class="text-blue">contracts/</span>
+  └── <span class="text-ink">Timestamping.sol</span>    <span class="text-muted">← Smart Contract</span>
+<span class="text-blue">scripts/</span>
+  └── <span class="text-ink">deploy.js</span>           <span class="text-muted">← Hardhat deploy</span>
+<span class="text-blue">test/</span>
+  └── <span class="text-ink">Timestamping.test.js</span> <span class="text-muted">← 5/5 tests ✓</span>
+<span class="text-blue">app/</span>
+  ├── <span class="text-ink">app.py</span>              <span class="text-muted">← Flask backend</span>
+  ├── <span class="text-blue">templates/</span>
+  │   └── <span class="text-ink">index.html</span>       <span class="text-muted">← UI principale</span>
+  └── <span class="text-blue">static/</span>
+      ├── <span class="text-ink">style.css</span>
+      └── <span class="text-ink">app.js</span>
+<span class="text-blue">abi/</span>
+  └── <span class="text-ink">Timestamping.json</span>   <span class="text-muted">← Généré post-deploy</span>
+<span class="text-ink">.env</span>                    <span class="text-muted">← Clés (secret !)</span>
+<span class="text-ink">hardhat.config.js</span>
+<span class="text-ink">package.json</span>
+<span class="text-ink">requirements.txt</span></code></pre>
+      </div>
+      <div class="space-y-4">
+        <div class="glass rounded-2xl p-5">
+          <h4 class="font-semibold text-sm mb-2">Commandes clés</h4>
+          <div class="space-y-2 text-xs font-mono">
+            <div class="flex justify-between items-center py-2 border-b border-border"><span class="text-blue">npm test</span><span class="text-muted">5 tests unitaires</span></div>
+            <div class="flex justify-between items-center py-2 border-b border-border"><span class="text-blue">npm run compile</span><span class="text-muted">Compilation Solidity</span></div>
+            <div class="flex justify-between items-center py-2 border-b border-border"><span class="text-blue">npm run deploy</span><span class="text-muted">Déploie sur Sepolia</span></div>
+            <div class="flex justify-between items-center py-2"><span class="text-blue">python app.py</span><span class="text-muted">Lance l'interface</span></div>
+          </div>
+        </div>
+        <div class="glass rounded-2xl p-5">
+          <h4 class="font-semibold text-sm mb-3">Contrat déployé</h4>
+          <p class="text-xs font-mono text-muted break-all">0xa4D9413b7659a9F02F2932C7cA989a75f187Ad50</p>
+          <a href="https://sepolia.etherscan.io/address/0xa4D9413b7659a9F02F2932C7cA989a75f187Ad50" class="text-xs text-blue hover:underline mt-2 block" target="_blank">↗ Voir sur Etherscan Sepolia</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── FOOTER ── -->
+<footer class="py-16 border-t border-border text-center px-6">
+  <p class="text-2xl mb-4">⛓️</p>
+  <p class="text-muted text-sm">
+    <strong class="text-ink">Proof of Existence</strong> · Projet TP Blockchain &amp; IoT<br>
+    Master 1 DS-AD · Pr. YEKEITE TIMBA · 2026
+  </p>
+  <p class="text-xs text-faint mt-4">Ethereum Sepolia · SHA-256 · Solidity 0.8.19 · Python Flask · Hardhat</p>
+</footer>
+
+<script>
+const io = new IntersectionObserver(entries => {
+  entries.forEach(e => { if(e.isIntersecting){ e.target.classList.add('on'); io.unobserve(e.target); } });
+}, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+</script>
+
+</body>
+</html>

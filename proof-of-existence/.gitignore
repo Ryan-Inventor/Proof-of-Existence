@@ -1,0 +1,19 @@
+# Sécurité : fichiers sensibles à ne jamais committer
+.env
+
+# Dépendances Node.js (Hardhat)
+node_modules/
+
+# Artifacts compilés par Hardhat (régénérés avec npx hardhat compile)
+artifacts/
+cache/
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# OS
+.DS_Store
+Thumbs.db

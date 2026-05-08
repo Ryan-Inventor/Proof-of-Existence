@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Proof of Existence — Horodatage Immuable</title>
+  <meta name="description" content="Prouvez qu'un fichier existait à une date précise grâce à la blockchain Ethereum Sepolia." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/static/style.css" />
+</head>
+<body>
+
+<!-- Fond animé (mesh gradient) -->
+<div class="bg-orb orb1"></div>
+<div class="bg-orb orb2"></div>
+<div class="bg-orb orb3"></div>
+
+<!-- ═══════════════════════════════ HEADER ════════════════════════════════ -->
+<header class="header">
+  <div class="header-inner">
+    <div class="logo">
+      <span class="logo-icon">⛓️</span>
+      <span class="logo-text">Proof<span class="accent">Chain</span></span>
+    </div>
+
+    <div id="statusBadge" class="status-badge status-checking">
+      <span class="status-dot"></span>
+      <span id="statusText">Connexion...</span>
+    </div>
+
+    {% if wallet_address %}
+    <div class="wallet-pill">
+      <span>💳</span>
+      <span class="mono">{{ wallet_address[:6] }}…{{ wallet_address[-4:] }}</span>
+    </div>
+    {% endif %}
+  </div>
+</header>
+
+<main class="main">
+
+  <!-- ═══════════════════════════════ HERO ═════════════════════════════════ -->
+  <section class="hero">
+    <div class="hero-badge">🔒 Blockchain · SHA-256 · Ethereum Sepolia</div>
+    <h1 class="hero-title">
+      Horodatage <span class="gradient-text">Immuable</span>
+    </h1>
+    <p class="hero-sub">
+      Prouvez qu'une image existait à une date précise.<br/>
+      Son empreinte cryptographique est gravée sur Ethereum — pour toujours.
+    </p>
+    
+    <div style="margin-bottom: 24px;">
+      <a href="/presentation" style="display: inline-flex; align-items: center; gap: 8px; padding: 10px 20px; border-radius: 999px; background: rgba(255, 255, 255, 0.05); border: 1px solid var(--border); color: var(--text); text-decoration: none; font-size: 0.9rem; transition: all 0.2s;">
+        <span>📖</span> Lire le Dossier Technique
+      </a>
+    </div>
+
+    {% if contract_address %}
+    <a class="contract-pill"
+       href="https://sepolia.etherscan.io/address/{{ contract_address }}"
+       target="_blank" rel="noopener">
+      📍 Contrat :
+      <span class="mono">{{ contract_address[:10] }}…{{ contract_address[-6:] }}</span>
+      <span>↗</span>
+    </a>
+    {% endif %}
+  </section>
+
+  <!-- ═══════════════════════════════ ONGLETS ══════════════════════════════ -->
+  <div class="tabs-row">
+    <button id="tab-stamp"  class="tab active" onclick="switchTab('stamp')">🕐 Tamponner</button>
+    <button id="tab-verify" class="tab"        onclick="switchTab('verify')">🔍 Vérifier</button>
+    <button id="tab-how"    class="tab"        onclick="switchTab('how')">📚 Comment ça marche</button>
+  </div>
+
+  <!-- ═══════════════════════════ PANNEAU : STAMP ══════════════════════════ -->
+  <section id="panel-stamp" class="panel active">
+    <div class="card glass">
+      <h2 class="card-title">Tamponner un fichier</h2>
+      <p class="card-sub">Glissez une image → son SHA-256 est calculé → envoyé sur la blockchain</p>
+
+      <!-- Zone de dépôt -->
+      <div id="dropStamp" class="drop-zone"
+           ondrop="handleDrop(event,'stamp')"
+           ondragover="event.preventDefault();this.classList.add('drag-over')"
+           ondragleave="this.classList.remove('drag-over')"
+           onclick="document.getElementById('fileStamp').click()">
+        <div class="drop-icon">📸</div>
+        <div class="drop-label">Glissez une image ici</div>
+        <div class="drop-hint">ou cliquez pour sélectionner · JPG PNG WEBP</div>
+        <input type="file" id="fileStamp" accept="image/*" style="display:none"
+               onchange="handleFileSelect(event,'stamp')" />
+      </div>
+
+      <!-- Prévisualisation + hash -->
+      <div id="stampPreview" class="preview-row" style="display:none">
+        <img id="stampImg" class="preview-img" src="" alt="Prévisualisation" />
+        <div class="preview-info">
+          <div class="info-label">Fichier</div>
+          <div id="stampFilename" class="info-value mono"></div>
+          <div class="info-label" style="margin-top:12px">Hash SHA-256</div>
+          <div id="stampHash" class="hash-box mono"></div>
+          <button class="btn-copy" onclick="copyHash('stampHash')">📋 Copier</button>
+        </div>
+      </div>
+
+      <!-- Bouton stamp -->
+      <button id="btnStamp" class="btn-primary" onclick="doStamp()" style="display:none">
+        <span id="btnStampIcon">🕐</span>
+        <span id="btnStampText">Tamponner sur la Blockchain</span>
+      </button>
+
+      <!-- Résultat stamp -->
+      <div id="stampResult" class="result-box" style="display:none"></div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════ PANNEAU : VERIFY ═════════════════════════ -->
+  <section id="panel-verify" class="panel" style="display:none">
+    <div class="card glass">
+      <h2 class="card-title">Vérifier une preuve</h2>
+      <p class="card-sub">Déposez l'image originale ou collez son hash pour vérifier son authenticité</p>
+
+      <!-- Zone de dépôt -->
+      <div id="dropVerify" class="drop-zone"
+           ondrop="handleDrop(event,'verify')"
+           ondragover="event.preventDefault();this.classList.add('drag-over')"
+           ondragleave="this.classList.remove('drag-over')"
+           onclick="document.getElementById('fileVerify').click()">
+        <div class="drop-icon">🔍</div>
+        <div class="drop-label">Glissez l'image à vérifier</div>
+        <div class="drop-hint">ou cliquez pour sélectionner</div>
+        <input type="file" id="fileVerify" accept="image/*" style="display:none"
+               onchange="handleFileSelect(event,'verify')" />
+      </div>
+
+      <div class="divider"><span>OU</span></div>
+
+      <!-- Coller un hash -->
+      <div class="input-group">
+        <label for="manualHash">Coller un hash SHA-256</label>
+        <input type="text" id="manualHash" class="input-field mono"
+               placeholder="0xa3f2bc1d..." />
+      </div>
+
+      <!-- Prévisualisation vérification -->
+      <div id="verifyPreview" class="preview-row" style="display:none">
+        <img id="verifyImg" class="preview-img" src="" alt="Prévisualisation" />
+        <div class="preview-info">
+          <div class="info-label">Hash calculé</div>
+          <div id="verifyHash" class="hash-box mono"></div>
+        </div>
+      </div>
+
+      <button id="btnVerify" class="btn-secondary" onclick="doVerify()">
+        🔍 Vérifier sur la Blockchain
+      </button>
+
+      <div id="verifyResult" class="result-box" style="display:none"></div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════ PANNEAU : HOW ════════════════════════════ -->
+  <section id="panel-how" class="panel" style="display:none">
+    <div class="card glass">
+      <h2 class="card-title">Comment ça marche ?</h2>
+      <p class="card-sub">Le principe de la preuve d'existence en 4 étapes</p>
+
+      <div class="steps">
+
+        <div class="step">
+          <div class="step-num">01</div>
+          <div class="step-body">
+            <div class="step-title">📸 Prise de l'image</div>
+            <div class="step-desc">
+              Une caméra de surveillance capture une photo à un instant T.
+              Cette image est un simple fichier binaire (suite d'octets).
+            </div>
+          </div>
+        </div>
+
+        <div class="step-arrow">↓</div>
+
+        <div class="step">
+          <div class="step-num">02</div>
+          <div class="step-body">
+            <div class="step-title">🔑 Calcul du Hash SHA-256</div>
+            <div class="step-desc">
+              Python lit les octets du fichier et calcule son <strong>empreinte numérique</strong> de 256 bits.
+              Si vous modifiez même un seul pixel → le hash change complètement.
+              Il est <strong>impossible</strong> de retrouver l'image depuis son hash.
+            </div>
+            <div class="code-block">
+              <span class="code-comment"># Python — hashlib</span><br/>
+              import hashlib<br/>
+              hash = hashlib.sha256(open("photo.jpg","rb").read()).digest()<br/>
+              <span class="code-comment"># → 32 octets, ex : a3f2bc1d...</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="step-arrow">↓</div>
+
+        <div class="step">
+          <div class="step-num">03</div>
+          <div class="step-body">
+            <div class="step-title">⛓️ Envoi sur la Blockchain</div>
+            <div class="step-desc">
+              Le hash (32 octets) est envoyé à un <strong>Smart Contract</strong> Ethereum.
+              Le contrat enregistre : <code>hash → (timestamp, wallet)</code>.
+              Ces données sont <strong>immuables</strong> : personne ne peut les modifier.
+            </div>
+            <div class="code-block">
+              <span class="code-comment">// Solidity — Smart Contract</span><br/>
+              mapping(bytes32 => uint256) public timestamps;<br/>
+              function stamp(bytes32 _hash) external &#123;<br/>
+              &nbsp;&nbsp;timestamps[_hash] = block.timestamp;<br/>
+              &#125;
+            </div>
+          </div>
+        </div>
+
+        <div class="step-arrow">↓</div>
+
+        <div class="step">
+          <div class="step-num">04</div>
+          <div class="step-body">
+            <div class="step-title">✅ Vérification (à n'importe quel moment)</div>
+            <div class="step-desc">
+              Pour prouver qu'une image est authentique, on recalcule son SHA-256
+              et on interroge le contrat. Si le hash correspond → la date de création
+              est prouvée cryptographiquement, vérifiable par n'importe qui sur Etherscan.
+            </div>
+          </div>
+        </div>
+
+      </div><!-- /steps -->
+
+      <!-- Schéma flux -->
+      <div class="flow-diagram">
+        <div class="flow-node">📸<br/><small>Image</small></div>
+        <div class="flow-arrow">→</div>
+        <div class="flow-node">🔑<br/><small>SHA-256</small></div>
+        <div class="flow-arrow">→</div>
+        <div class="flow-node">⛓️<br/><small>Blockchain</small></div>
+        <div class="flow-arrow">→</div>
+        <div class="flow-node">✅<br/><small>Preuve</small></div>
+      </div>
+
+    </div>
+  </section>
+
+</main>
+
+<footer class="footer">
+  <p>⛓️ ProofChain · Ethereum Sepolia · SHA-256 · TP Blockchain &amp; IoT</p>
+</footer>
+
+<script src="/static/app.js"></script>
+</body>
+</html>

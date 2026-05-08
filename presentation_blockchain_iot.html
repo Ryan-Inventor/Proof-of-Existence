@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="fr" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Proof of Existence - Projet Blockchain & IoT</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@200;300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'monospace'],
+                    },
+                    colors: {
+                        apple: {
+                            bg: '#000000',
+                            surface: '#1d1d1f',
+                            surface2: '#2d2d2f',
+                            text: '#f5f5f7',
+                            muted: '#86868b',
+                            accent: '#2997ff',
+                        }
+                    },
+                    animation: {
+                        'fade-in-up': 'fadeInUp 1s cubic-bezier(0.16, 1, 0.3, 1) forwards',
+                    },
+                    keyframes: {
+                        fadeInUp: {
+                            '0%': { opacity: '0', transform: 'translateY(30px)' },
+                            '100%': { opacity: '1', transform: 'translateY(0)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            background-color: #000000;
+            color: #f5f5f7;
+            -webkit-font-smoothing: antialiased;
+            overflow-x: hidden;
+        }
+        
+        .glass-nav {
+            background: rgba(0, 0, 0, 0.7);
+            backdrop-filter: blur(20px) saturate(180%);
+            -webkit-backdrop-filter: blur(20px) saturate(180%);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .glass-card {
+            background: rgba(29, 29, 31, 0.6);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 24px;
+        }
+
+        .text-gradient {
+            background: linear-gradient(180deg, #fff 0%, #86868b 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .text-gradient-accent {
+            background: linear-gradient(135deg, #2997ff 0%, #4facfe 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 1s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Syntax Highlighting */
+        pre {
+            background: #141415 !important;
+            border: 1px solid rgba(255,255,255,0.1);
+        }
+        .token-keyword { color: #ff7ab2; font-weight: 500; }
+        .token-type { color: #dabafe; }
+        .token-function { color: #66d9ef; }
+        .token-string { color: #a3be8c; }
+        .token-comment { color: #86868b; font-style: italic; }
+        .token-number { color: #e5c07b; }
+
+        /* Subtle Glow */
+        .glow-bg {
+            position: absolute;
+            width: 600px;
+            height: 600px;
+            background: radial-gradient(circle, rgba(41,151,255,0.15) 0%, rgba(0,0,0,0) 70%);
+            top: -200px;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: -1;
+            pointer-events: none;
+        }
+    </style>
+</head>
+<body class="selection:bg-apple-accent selection:text-white">
+
+    <div class="glow-bg"></div>
+
+    <!-- Navigation -->
+    <nav class="fixed w-full z-50 glass-nav transition-all duration-300">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-14 text-sm font-medium">
+                <div class="text-apple-text tracking-wide">Blockchain & IoT</div>
+                <div class="hidden md:flex space-x-8 text-apple-muted">
+                    <a href="#concept" class="hover:text-white transition-colors">Concept</a>
+                    <a href="#architecture" class="hover:text-white transition-colors">Architecture</a>
+                    <a href="#code" class="hover:text-white transition-colors">Smart Contract</a>
+                    <a href="#iot" class="hover:text-white transition-colors">Enjeux IoT</a>
+                </div>
+                <div class="text-apple-muted">Master 1 DS-AD</div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="pt-40 pb-20 px-4 sm:px-6 lg:px-8 max-w-5xl mx-auto text-center opacity-0 animate-fade-in-up">
+        <h2 class="text-apple-muted font-semibold tracking-widest uppercase text-xs mb-4">Projet de cours • Pr. YEKEITE TIMBA</h2>
+        <h1 class="text-5xl md:text-7xl font-bold tracking-tight mb-6">
+            Proof of <span class="text-gradient-accent">Existence.</span>
+        </h1>
+        <p class="text-xl md:text-2xl text-apple-muted max-w-3xl mx-auto font-light leading-relaxed">
+            L'horodatage immuable réinventé pour l'Internet des Objets. <br>
+            Prouver l'authenticité d'une donnée sans jamais en révéler le contenu.
+        </p>
+    </section>
+
+    <!-- The Problem & Solution -->
+    <section id="concept" class="py-24 px-4 sm:px-6 lg:px-8 max-w-6xl mx-auto">
+        <div class="grid md:grid-cols-2 gap-16 items-center reveal">
+            <div>
+                <h3 class="text-3xl font-semibold mb-6">Le Problème de l'IoT Centralisé.</h3>
+                <p class="text-apple-muted text-lg leading-relaxed mb-6">
+                    Dans une architecture IoT classique, les capteurs (caméras de surveillance, capteurs médicaux) envoient leurs données à un serveur central. 
+                </p>
+                <p class="text-apple-muted text-lg leading-relaxed">
+                    <strong>La vulnérabilité :</strong> Ce serveur représente un point de défaillance unique (Single Point of Failure). Un administrateur malveillant ou un hacker peut modifier l'horodatage ou le contenu d'une photo de surveillance. Dès lors, <em>comment prouver juridiquement l'intégrité d'une preuve numérique ?</em>
+                </p>
+            </div>
+            <div class="glass-card p-10 relative overflow-hidden">
+                <div class="absolute top-0 right-0 w-32 h-32 bg-red-500/10 rounded-full blur-3xl"></div>
+                <h4 class="text-xl font-semibold mb-4 text-white">Modèle Client-Serveur (Vulnérable)</h4>
+                <ul class="space-y-4 text-apple-muted">
+                    <li class="flex items-start">
+                        <svg class="w-6 h-6 text-red-400 mr-3 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"></path></svg>
+                        Manipulation des bases de données possible.
+                    </li>
+                    <li class="flex items-start">
+                        <svg class="w-6 h-6 text-red-400 mr-3 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"></path></svg>
+                        Risque de corruption des données en transit.
+                    </li>
+                    <li class="flex items-start">
+                        <svg class="w-6 h-6 text-red-400 mr-3 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"></path></svg>
+                        L'horodatage dépend de l'horloge du serveur (falsifiable).
+                    </li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="mt-32 grid md:grid-cols-2 gap-16 items-center reveal">
+            <div class="order-2 md:order-1 glass-card p-10 relative overflow-hidden">
+                <div class="absolute bottom-0 left-0 w-40 h-40 bg-apple-accent/20 rounded-full blur-3xl"></div>
+                <h4 class="text-xl font-semibold mb-4 text-white">Blockchain & Cryptographie (Immuable)</h4>
+                <ul class="space-y-4 text-apple-muted">
+                    <li class="flex items-start">
+                        <svg class="w-6 h-6 text-apple-accent mr-3 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
+                        <strong>Intégrité :</strong> Empreinte SHA-256 unique.
+                    </li>
+                    <li class="flex items-start">
+                        <svg class="w-6 h-6 text-apple-accent mr-3 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
+                        <strong>Confidentialité :</strong> L'image reste locale, seul le hash transite.
+                    </li>
+                    <li class="flex items-start">
+                        <svg class="w-6 h-6 text-apple-accent mr-3 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
+                        <strong>Immuabilité :</strong> Horodatage garanti par le consensus Ethereum.
+                    </li>
+                </ul>
+            </div>
+            <div class="order-1 md:order-2">
+                <h3 class="text-3xl font-semibold mb-6">La Solution : Proof of Existence.</h3>
+                <p class="text-apple-muted text-lg leading-relaxed mb-6">
+                    Nous combinons le hachage cryptographique (SHA-256) et les <strong>Registres Distribués (DLT)</strong>. Au lieu de stocker l'image sur un serveur, l'appareil IoT calcule l'empreinte numérique exacte de l'image.
+                </p>
+                <p class="text-apple-muted text-lg leading-relaxed">
+                    Seule cette empreinte (32 octets) est envoyée à un <strong>Smart Contract</strong> sur Ethereum. Le réseau enregistre le hash, l'identité de l'émetteur et l'heure exacte (timestamp du bloc). C'est mathématiquement irréversible et infalsifiable.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Architecture -->
+    <section id="architecture" class="py-24 bg-apple-surface/30">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-20 reveal">
+                <h2 class="text-4xl font-bold mb-6">Une Architecture à 3 Couches.</h2>
+                <p class="text-xl text-apple-muted max-w-2xl mx-auto">
+                    Conçu pour optimiser les ressources et maximiser la sécurité, de la périphérie (Edge) jusqu'au registre distribué.
+                </p>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-8 reveal">
+                <!-- Layer 1 -->
+                <div class="glass-card p-8 flex flex-col items-center text-center hover:-translate-y-2 transition-transform duration-300">
+                    <div class="w-16 h-16 rounded-full bg-gray-800 flex items-center justify-center mb-6">
+                        <svg class="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M3 9a2 2 0 012-2h.93a2 2 0 001.664-.89l.812-1.22A2 2 0 0110.07 4h3.86a2 2 0 011.664.89l.812 1.22A2 2 0 0018.07 7H19a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V9z"></path><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M15 13a3 3 0 11-6 0 3 3 0 016 0z"></path></svg>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-3">1. Edge (Interface UI)</h3>
+                    <p class="text-apple-muted text-sm leading-relaxed mb-4">
+                        Traitement local immédiat. L'image de surveillance est sélectionnée par l'utilisateur. Le navigateur utilise l'API <code>crypto.subtle</code> pour calculer le hash SHA-256 localement.
+                    </p>
+                    <div class="mt-auto inline-flex items-center text-xs font-mono text-apple-muted bg-black/50 px-3 py-1 rounded-full">
+                        HTML5 • Vanilla JS
+                    </div>
+                </div>
+
+                <!-- Layer 2 -->
+                <div class="glass-card p-8 flex flex-col items-center text-center hover:-translate-y-2 transition-transform duration-300">
+                    <div class="w-16 h-16 rounded-full bg-blue-900/30 flex items-center justify-center mb-6 border border-blue-500/20">
+                        <svg class="w-8 h-8 text-apple-accent" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M5 12h14M5 12a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v4a2 2 0 01-2 2M5 12a2 2 0 00-2 2v4a2 2 0 002 2h14a2 2 0 002-2v-4a2 2 0 00-2-2m-2-4h.01M17 16h.01"></path></svg>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-3">2. Fog (Backend)</h3>
+                    <p class="text-apple-muted text-sm leading-relaxed mb-4">
+                        La passerelle. Le serveur Python reçoit le hash, construit la transaction Ethereum et la <strong>signe cryptographiquement</strong> avec la clé privée du portefeuille (Wallet) avant de l'envoyer au réseau RPC.
+                    </p>
+                    <div class="mt-auto inline-flex items-center text-xs font-mono text-apple-muted bg-black/50 px-3 py-1 rounded-full">
+                        Python • Flask • Web3.py
+                    </div>
+                </div>
+
+                <!-- Layer 3 -->
+                <div class="glass-card p-8 flex flex-col items-center text-center hover:-translate-y-2 transition-transform duration-300">
+                    <div class="w-16 h-16 rounded-full bg-green-900/30 flex items-center justify-center mb-6 border border-green-500/20">
+                        <svg class="w-8 h-8 text-green-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M13.828 10.172a4 4 0 00-5.656 0l-4 4a4 4 0 105.656 5.656l1.102-1.101m-.758-4.899a4 4 0 005.656 0l4-4a4 4 0 00-5.656-5.656l-1.1 1.1"></path></svg>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-3">3. Cloud (Blockchain)</h3>
+                    <p class="text-apple-muted text-sm leading-relaxed mb-4">
+                        Le registre distribué final. Le Smart Contract stocke de manière permanente le hash, l'adresse de l'expéditeur (<code>msg.sender</code>) et l'heure du bloc (<code>block.timestamp</code>).
+                    </p>
+                    <div class="mt-auto inline-flex items-center text-xs font-mono text-apple-muted bg-black/50 px-3 py-1 rounded-full">
+                        Ethereum Sepolia • Solidity
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Deep Dive: Smart Contract -->
+    <section id="code" class="py-24 px-4 sm:px-6 lg:px-8 max-w-5xl mx-auto reveal">
+        <h2 class="text-3xl font-bold mb-4 text-center">Au cœur du Smart Contract</h2>
+        <p class="text-apple-muted text-center mb-12 max-w-2xl mx-auto">
+            La sécurité du système repose sur quelques lignes de code immuables déployées sur l'EVM (Ethereum Virtual Machine).
+        </p>
+
+        <div class="rounded-2xl overflow-hidden border border-white/10 shadow-2xl">
+            <div class="bg-[#1d1d1f] px-4 py-3 border-b border-white/5 flex items-center">
+                <div class="flex space-x-2">
+                    <div class="w-3 h-3 rounded-full bg-red-500"></div>
+                    <div class="w-3 h-3 rounded-full bg-yellow-500"></div>
+                    <div class="w-3 h-3 rounded-full bg-green-500"></div>
+                </div>
+                <div class="mx-auto text-xs font-mono text-apple-muted">Timestamping.sol</div>
+            </div>
+            <pre class="p-6 text-sm md:text-base overflow-x-auto"><code class="font-mono leading-loose"><span class="token-comment">// SPDX-License-Identifier: MIT</span>
+<span class="token-keyword">pragma solidity</span> ^<span class="token-number">0.8.19</span>;
+
+<span class="token-keyword">contract</span> Timestamping {
+    <span class="token-comment">// Mapping : associe un hash SHA-256 à un timestamp UNIX (immuable)</span>
+    <span class="token-type">mapping</span>(<span class="token-type">bytes32</span> => <span class="token-type">uint256</span>) <span class="token-keyword">public</span> timestamps;
+    
+    <span class="token-comment">// Mapping : garde une trace de l'auteur de la preuve (identité)</span>
+    <span class="token-type">mapping</span>(<span class="token-type">bytes32</span> => <span class="token-type">address</span>) <span class="token-keyword">public</span> owners;
+
+    <span class="token-keyword">event</span> <span class="token-function">HashStamped</span>(<span class="token-type">bytes32</span> <span class="token-keyword">indexed</span> hash, <span class="token-type">address</span> <span class="token-keyword">indexed</span> owner, <span class="token-type">uint256</span> timestamp);
+
+    <span class="token-keyword">function</span> <span class="token-function">stamp</span>(<span class="token-type">bytes32</span> _hash) <span class="token-keyword">external</span> {
+        <span class="token-comment">// Empêche l'écrasement d'une preuve existante (Intégrité absolue)</span>
+        <span class="token-function">require</span>(timestamps[_hash] == <span class="token-number">0</span>, <span class="token-string">"Fichier deja enregistre"</span>);
+
+        <span class="token-comment">// L'horloge du réseau Ethereum fait foi. Aucun serveur ne peut tricher.</span>
+        timestamps[_hash] = <span class="token-keyword">block</span>.<span class="token-keyword">timestamp</span>;
+        owners[_hash] = <span class="token-keyword">msg</span>.<span class="token-keyword">sender</span>;
+
+        <span class="token-keyword">emit</span> <span class="token-function">HashStamped</span>(_hash, <span class="token-keyword">msg</span>.<span class="token-keyword">sender</span>, <span class="token-keyword">block</span>.<span class="token-keyword">timestamp</span>);
+    }
+}</code></pre>
+        </div>
+    </section>
+
+    <!-- Lien avec le cours -->
+    <section id="iot" class="py-24 bg-apple-surface/20">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 reveal">
+            <h2 class="text-3xl font-bold mb-12 text-center">Enjeux pour l'Internet des Objets (IoT)</h2>
+            
+            <div class="grid md:grid-cols-2 gap-8">
+                <div class="glass-card p-8">
+                    <h3 class="text-xl font-semibold mb-4 text-white flex items-center">
+                        <span class="text-2xl mr-3">🔒</span> Intégrité & Confidentialité
+                    </h3>
+                    <p class="text-apple-muted text-sm leading-relaxed mb-4">
+                        Conformément au <em>Titre 7</em> du cours, ce projet respecte la stricte confidentialité des données. Les photos de surveillance (souvent soumises au RGPD) <strong>ne quittent jamais le réseau local</strong>. Le hachage agit comme une fonction <em>Zero-Knowledge</em> partielle : on prouve l'existence du fichier sans révéler son contenu.
+                    </p>
+                </div>
+
+                <div class="glass-card p-8">
+                    <h3 class="text-xl font-semibold mb-4 text-white flex items-center">
+                        <span class="text-2xl mr-3">⚡</span> Ressources Contraintes
+                    </h3>
+                    <p class="text-apple-muted text-sm leading-relaxed mb-4">
+                        (Réf: <em>Titre 3</em>). Stocker une image de 5 Mo sur la blockchain coûterait des milliers d'euros en frais de Gas. En utilisant le SHA-256, nous condensons la preuve en seulement <strong>32 octets</strong>. L'empreinte est légère, l'enregistrement est rapide, et la vérification (lecture seule) est gratuite.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="py-12 border-t border-white/10 text-center">
+        <p class="text-apple-muted text-sm">
+            Projet réalisé dans le cadre du module <strong>Blockchain & IoT</strong> • Master 1 DS-AD<br>
+            Design inspiré des standards industriels. Architecture décentralisée.
+        </p>
+    </footer>
+
+    <!-- Scripts pour les animations au scroll -->
+    <script>
+        document.addEventListener("DOMContentLoaded", function() {
+            const reveals = document.querySelectorAll(".reveal");
+            const revealOptions = {
+                threshold: 0.15,
+                rootMargin: "0px 0px -50px 0px"
+            };
+
+            const revealOnScroll = new IntersectionObserver(function(entries, observer) {
+                entries.forEach(entry => {
+                    if (!entry.isIntersecting) {
+                        return;
+                    } else {
+                        entry.target.classList.add("active");
+                        observer.unobserve(entry.target);
+                    }
+                });
+            }, revealOptions);
+
+            reveals.forEach(reveal => {
+                revealOnScroll.observe(reveal);
+            });
+        });
+    </script>
+</body>
+</html>

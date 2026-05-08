@@ -1,0 +1,18 @@
+{
+  "name": "proof-of-existence",
+  "version": "1.0.0",
+  "description": "Horodatage immuable sur blockchain Ethereum — TP Blockchain & IoT",
+  "scripts": {
+    "test":         "node node_modules/hardhat/internal/cli/bootstrap.js test",
+    "compile":      "node node_modules/hardhat/internal/cli/bootstrap.js compile",
+    "deploy":       "node node_modules/hardhat/internal/cli/bootstrap.js run scripts/deploy.js --network sepolia",
+    "deploy:local": "node node_modules/hardhat/internal/cli/bootstrap.js run scripts/deploy.js --network hardhat"
+  },
+  "devDependencies": {
+    "@nomicfoundation/hardhat-toolbox": "^4.0.0",
+    "hardhat": "^2.19.0"
+  },
+  "dependencies": {
+    "dotenv": "^16.3.1"
+  }
+}

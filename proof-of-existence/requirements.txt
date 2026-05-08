@@ -1,0 +1,4 @@
+# Dépendances Python pour le backend Flask
+flask==3.0.0          # Framework web léger pour l'interface
+web3==6.15.1          # Librairie Python pour interagir avec Ethereum
+python-dotenv==1.0.0  # Charge les variables du fichier .env

@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Architecture & Concept — Proof of Existence</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/static/style.css">
+    <style>
+        /* Styles spécifiques à la page de présentation */
+        .presentation-main {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 100px 24px 80px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .section {
+            background: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(16px);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: 40px;
+            margin-bottom: 40px;
+            animation: fadeIn 0.5s ease-out;
+        }
+
+        .section-title {
+            font-size: 2rem;
+            font-weight: 800;
+            margin-bottom: 24px;
+            background: linear-gradient(135deg, var(--accent), var(--accent2));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .text-content {
+            font-size: 1.05rem;
+            line-height: 1.8;
+            color: var(--text-muted);
+            margin-bottom: 24px;
+        }
+
+        .text-content strong {
+            color: var(--text);
+        }
+
+        .architecture-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 24px;
+            margin-top: 32px;
+        }
+
+        .arch-card {
+            background: rgba(0, 0, 0, 0.2);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            border-radius: var(--radius-sm);
+            padding: 24px;
+            transition: transform 0.3s, border-color 0.3s;
+        }
+
+        .arch-card:hover {
+            transform: translateY(-5px);
+            border-color: var(--accent);
+        }
+
+        .arch-icon {
+            font-size: 2.5rem;
+            margin-bottom: 16px;
+        }
+
+        .arch-title {
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: var(--text);
+            margin-bottom: 12px;
+        }
+
+        .diagram-container {
+            background: rgba(0, 0, 0, 0.4);
+            border-radius: var(--radius-sm);
+            padding: 32px;
+            margin: 32px 0;
+            border: 1px solid var(--border);
+        }
+
+        .diagram-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+        }
+
+        .diagram-box {
+            flex: 1;
+            text-align: center;
+            padding: 20px;
+            background: rgba(108, 99, 255, 0.1);
+            border: 1px solid rgba(108, 99, 255, 0.3);
+            border-radius: 12px;
+            position: relative;
+        }
+
+        .diagram-box h4 {
+            color: var(--text);
+            margin-bottom: 8px;
+            font-size: 1.1rem;
+        }
+
+        .diagram-box p {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+        }
+
+        .diagram-arrow {
+            color: var(--accent2);
+            font-size: 2rem;
+            font-weight: bold;
+        }
+
+        .code-showcase {
+            margin-top: 32px;
+        }
+
+        .code-header {
+            display: flex;
+            align-items: center;
+            background: rgba(0, 0, 0, 0.6);
+            padding: 12px 20px;
+            border-radius: 8px 8px 0 0;
+            border: 1px solid var(--border);
+            border-bottom: none;
+            font-family: var(--mono);
+            font-size: 0.85rem;
+            color: var(--accent2);
+        }
+
+        .code-body {
+            background: rgba(0, 0, 0, 0.4);
+            padding: 20px;
+            border-radius: 0 0 8px 8px;
+            border: 1px solid var(--border);
+            font-family: var(--mono);
+            font-size: 0.85rem;
+            line-height: 1.6;
+            color: #e8eaf6;
+            overflow-x: auto;
+        }
+
+        .token-keyword { color: #c678dd; }
+        .token-function { color: #61afef; }
+        .token-string { color: #98c379; }
+        .token-comment { color: #5c6370; font-style: italic; }
+        .token-type { color: #e5c07b; }
+
+        .back-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            color: var(--text-muted);
+            text-decoration: none;
+            margin-bottom: 32px;
+            transition: color 0.2s;
+        }
+
+        .back-link:hover {
+            color: var(--accent);
+        }
+
+        @media(max-width: 768px) {
+            .diagram-row {
+                flex-direction: column;
+            }
+            .diagram-arrow {
+                transform: rotate(90deg);
+            }
+        }
+    </style>
+</head>
+<body>
+
+<div class="bg-orb orb1"></div>
+<div class="bg-orb orb2"></div>
+<div class="bg-orb orb3"></div>
+
+<header class="header">
+    <div class="header-inner">
+        <a href="/" style="text-decoration: none; color: inherit;">
+            <div class="logo">
+                <span class="logo-icon">⛓️</span>
+                <span class="logo-text">Proof<span class="accent">Chain</span></span>
+            </div>
+        </a>
+    </div>
+</header>
+
+<main class="presentation-main">
+    
+    <a href="/" class="back-link">
+        <span>←</span> Retour à l'application
+    </a>
+
+    <section class="hero" style="text-align: left; padding: 0 0 40px 0;">
+        <div class="hero-badge">📖 Dossier Technique</div>
+        <h1 class="hero-title" style="font-size: 3rem;">
+            Comprendre <span class="gradient-text">Proof of Existence</span>
+        </h1>
+        <p class="hero-sub" style="font-size: 1.2rem; max-width: 800px;">
+            Un système décentralisé permettant de prouver de manière irréfutable qu'un document numérique existait à une date précise, sans jamais en révéler le contenu.
+        </p>
+    </section>
+
+    <!-- 1. LE PROBLÈME ET LA SOLUTION -->
+    <section class="section">
+        <h2 class="section-title">1. Le Concept : Pourquoi et Comment ?</h2>
+        
+        <div class="text-content">
+            <p><strong>Le Problème :</strong> Imaginez une caméra de surveillance qui prend une photo cruciale pour une enquête. Comment prouver devant un tribunal que cette photo a bien été prise le 4 Mai 2026 à 17h00, et qu'elle n'a pas été générée par une IA ou modifiée sur Photoshop la veille du procès ?</p>
+            <br>
+            <p><strong>La Solution : La Preuve d'Existence (Proof of Existence).</strong> L'idée est de créer une empreinte digitale unique de la photo et de graver cette empreinte, accompagnée de l'heure exacte, dans un registre public, inaltérable et indestructible : <strong>la Blockchain</strong>.</p>
+        </div>
+
+        <div class="diagram-container">
+            <div class="diagram-row">
+                <div class="diagram-box">
+                    <div style="font-size: 2.5rem; margin-bottom: 10px;">📸</div>
+                    <h4>1. Document</h4>
+                    <p>Fichier original (Photo, PDF, Code). Gardé privé et secret sur votre ordinateur.</p>
+                </div>
+                <div class="diagram-arrow">→</div>
+                <div class="diagram-box">
+                    <div style="font-size: 2.5rem; margin-bottom: 10px;">🔑</div>
+                    <h4>2. Hachage SHA-256</h4>
+                    <p>L'ordinateur lit le fichier et génère un code unique de 64 caractères (l'empreinte).</p>
+                </div>
+                <div class="diagram-arrow">→</div>
+                <div class="diagram-box" style="background: rgba(0, 230, 118, 0.1); border-color: rgba(0, 230, 118, 0.3);">
+                    <div style="font-size: 2.5rem; margin-bottom: 10px;">⛓️</div>
+                    <h4>3. Blockchain</h4>
+                    <p>Le hash est envoyé au réseau Ethereum. L'heure et l'auteur sont scellés cryptographiquement.</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="text-content">
+            <p><strong>La Magie du SHA-256 :</strong> C'est un algorithme mathématique. Si vous changez ne serait-ce qu'un pixel dans l'image, le hash final sera totalement différent. De plus, il est <em>impossible</em> de faire l'opération inverse (retrouver l'image à partir du hash). Ainsi, on protège le secret industriel ou la vie privée tout en permettant la vérification.</p>
+        </div>
+    </section>
+
+    <!-- 2. ARCHITECTURE DU PROJET -->
+    <section class="section">
+        <h2 class="section-title">2. Architecture Technique</h2>
+        
+        <div class="text-content">
+            <p>Ce projet n'est pas qu'une simple page web. C'est une application décentralisée (DApp) complète qui fait le pont entre le monde du web classique (Web2) et le monde de la blockchain (Web3).</p>
+        </div>
+
+        <div class="architecture-grid">
+            <div class="arch-card">
+                <div class="arch-icon">💻</div>
+                <h3 class="arch-title">Frontend (Interface Web)</h3>
+                <p class="text-content" style="font-size: 0.9rem; margin-bottom: 0;">
+                    Développé en HTML, CSS, et Vanilla JavaScript. Il offre une interface premium pour interagir avec le système. Il utilise l'API <code>crypto.subtle</code> du navigateur pour calculer le hash en temps réel, sans même envoyer l'image au serveur.
+                </p>
+            </div>
+            <div class="arch-card">
+                <div class="arch-icon">🐍</div>
+                <h3 class="arch-title">Backend (Python / Flask)</h3>
+                <p class="text-content" style="font-size: 0.9rem; margin-bottom: 0;">
+                    Le chef d'orchestre. Il reçoit les requêtes, prépare la transaction Ethereum, la <strong>signe cryptographiquement</strong> avec une clé privée, et l'envoie au réseau via la bibliothèque <code>web3.py</code>.
+                </p>
+            </div>
+            <div class="arch-card">
+                <div class="arch-icon">📄</div>
+                <h3 class="arch-title">Smart Contract (Solidity)</h3>
+                <p class="text-content" style="font-size: 0.9rem; margin-bottom: 0;">
+                    Le "contrat intelligent" déployé sur le testnet Ethereum Sepolia. C'est le programme qui s'exécute sur des milliers d'ordinateurs dans le monde. Il garantit que personne ne peut tricher sur l'heure (<code>block.timestamp</code>).
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- 3. PLONGÉE DANS LE CODE -->
+    <section class="section">
+        <h2 class="section-title">3. Décryptage du Code</h2>
+
+        <div class="text-content">
+            <p>Voici les morceaux de code clés qui font fonctionner ce système.</p>
+        </div>
+
+        <div class="code-showcase">
+            <div class="code-header">
+                📄 contracts/Timestamping.sol (Le Smart Contract sur la Blockchain)
+            </div>
+            <div class="code-body">
+<span class="token-comment">// Mapping : associe le hash d'un fichier à l'heure d'enregistrement</span>
+<span class="token-type">mapping</span>(<span class="token-type">bytes32</span> => <span class="token-type">uint256</span>) <span class="token-keyword">public</span> timestamps;
+
+<span class="token-keyword">function</span> <span class="token-function">stamp</span>(<span class="token-type">bytes32</span> _fileHash) <span class="token-keyword">external</span> {
+    <span class="token-comment">// 1. Vérification : le hash ne doit pas déjà exister</span>
+    <span class="token-keyword">require</span>(timestamps[_fileHash] == <span class="token-number">0</span>, <span class="token-string">"Fichier deja enregistre"</span>);
+
+    <span class="token-comment">// 2. Enregistrement : block.timestamp est l'heure du bloc miné.</span>
+    <span class="token-comment">// Il est fourni par le réseau Ethereum, l'utilisateur ne peut pas mentir.</span>
+    timestamps[_fileHash] = <span class="token-keyword">block</span>.<span class="token-keyword">timestamp</span>;
+
+    <span class="token-comment">// 3. Traçabilité : On enregistre msg.sender (l'adresse du wallet qui a envoyé)</span>
+    owners[_fileHash] = <span class="token-keyword">msg</span>.<span class="token-keyword">sender</span>;
+}
+            </div>
+        </div>
+
+        <div class="code-showcase">
+            <div class="code-header">
+                🐍 app/app.py (Le Backend Python qui signe la transaction)
+            </div>
+            <div class="code-body">
+<span class="token-keyword">def</span> <span class="token-function">stamp</span>():
+    <span class="token-comment"># ... réception de l'image ...</span>
+    file_hash = <span class="token-function">hashlib</span>.sha256(file_bytes).digest() <span class="token-comment"># Calcul du SHA-256</span>
+
+    <span class="token-comment"># Construction de la transaction vers le Smart Contract</span>
+    tx = contract.functions.<span class="token-function">stamp</span>(file_hash).build_transaction({
+        <span class="token-string">"from"</span>: account.address,
+        <span class="token-string">"nonce"</span>: w3.eth.get_transaction_count(account.address),
+        <span class="token-string">"gas"</span>: <span class="token-number">100000</span>,
+    })
+
+    <span class="token-comment"># Signature avec la clé privée (Preuve d'identité)</span>
+    signed_tx = account.<span class="token-function">sign_transaction</span>(tx)
+
+    <span class="token-comment"># Envoi effectif sur le réseau Ethereum (Sepolia)</span>
+    tx_hash = w3.eth.<span class="token-function">send_raw_transaction</span>(signed_tx.raw_transaction)
+    
+    <span class="token-comment"># Le réseau va maintenant miner cette transaction dans un bloc...</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- 4. CAS D'USAGE RÉELS -->
+    <section class="section">
+        <h2 class="section-title">4. Cas d'Usage dans le Monde Réel</h2>
+        <div class="text-content">
+            <p>Pourquoi s'embêter avec la blockchain au lieu d'une base de données classique ? Parce qu'une base de données appartient à quelqu'un, et peut être modifiée en cachette par l'administrateur. La blockchain appartient à tout le monde et est immuable.</p>
+            <br>
+            <ul style="list-style-type: none; padding: 0;">
+                <li style="margin-bottom: 12px;">⚖️ <strong>Preuves Juridiques :</strong> Constat d'huissier numérique, preuves d'infraction, photos de surveillance.</li>
+                <li style="margin-bottom: 12px;">🎵 <strong>Propriété Intellectuelle :</strong> Prouver qu'une musique, un logo, ou du code informatique a été créé par vous avant tout le monde.</li>
+                <li style="margin-bottom: 12px;">📜 <strong>Diplômes et Certificats :</strong> Émettre des diplômes infalsifiables.</li>
+                <li style="margin-bottom: 12px;">🏥 <strong>Données Médicales / Scientifiques :</strong> Prouver que les résultats d'un essai clinique n'ont pas été modifiés a posteriori pour arranger les résultats.</li>
+            </ul>
+        </div>
+    </section>
+
+    <div style="text-align: center; margin-top: 60px;">
+        <a href="/" class="btn-primary" style="display: inline-flex; width: auto; padding: 16px 40px; text-decoration: none;">
+            Tester l'Application ProofChain
+        </a>
+    </div>
+
+</main>
+
+<footer class="footer">
+    <p>⛓️ ProofChain · Dossier Technique · TP Blockchain & IoT</p>
+</footer>
+
+</body>
+</html>
